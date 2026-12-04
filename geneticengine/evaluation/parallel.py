@@ -21,8 +21,9 @@ class ParallelEvaluator(Evaluator):
             except InvalidFitnessException:
                 return ind, None
 
+        individual_iterator = iter(individuals)
         with ThreadPoolExecutor(max_workers=self.workers) as executor:
-            while batch := list(islice(individuals, self.workers)):
+            while batch := list(islice(individual_iterator, self.workers)):
                 fitnesses = list(executor.map(mapper, batch))
 
                 for i, f in fitnesses:
