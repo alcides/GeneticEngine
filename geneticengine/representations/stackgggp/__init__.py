@@ -4,30 +4,30 @@ The only difference is the genotype to phenotype mapping, which uses
 stacks.
 """
 
-from dataclasses import dataclass
 import sys
+from dataclasses import dataclass
 from typing import Any, get_args
+
 from geneticengine.exceptions import GeneticEngineError
 from geneticengine.grammar.grammar import Grammar
-from geneticengine.random.sources import RandomSource
-
-from geneticengine.representations.api import (
-    RepresentationWithCrossover,
-    RepresentationWithMutation,
-    Representation,
-)
-from geneticengine.representations.tree.initializations import apply_constructor
-from geneticengine.solutions.tree import TreeNode
-from geneticengine.representations.linear_mutation import LinearGenomeMutation, PointMutation
 from geneticengine.grammar.utils import (
     get_arguments,
     get_generic_parameter,
     get_generic_parameters,
     is_abstract,
     is_generic_list,
-    is_union,
     is_metahandler,
+    is_union,
 )
+from geneticengine.random.sources import RandomSource
+from geneticengine.representations.api import (
+    Representation,
+    RepresentationWithCrossover,
+    RepresentationWithMutation,
+)
+from geneticengine.representations.linear_mutation import LinearGenomeMutation, PointMutation
+from geneticengine.representations.tree.initializations import apply_constructor
+from geneticengine.solutions.tree import TreeNode
 
 
 @dataclass

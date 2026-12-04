@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-
 import pytest
-
+from sklearn.metrics import f1_score, r2_score
 from sklearn.utils.estimator_checks import parametrize_with_checks
-from sklearn.metrics import r2_score, f1_score
+
 from geml.classifiers import (
     GeneticProgrammingClassifier,
     HillClimbingClassifier,
@@ -22,7 +21,6 @@ from geml.regressors import (
 
 
 class TestSklearnAPI:
-
     @pytest.mark.parametrize(
         "classifier",
         [GeneticProgrammingClassifier, HillClimbingClassifier, RandomSearchClassifier, OnePlusOneClassifier],

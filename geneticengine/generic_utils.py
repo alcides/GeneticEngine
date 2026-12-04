@@ -1,8 +1,8 @@
 from typing import Generic, TypeVar
 
-
 C = TypeVar("C")
 KEY = ""
+
 
 class GenericWrapper(Generic[C]):
     container: dict[str, C]

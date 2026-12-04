@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from typing import Annotated, Any, Callable, Generator
 
-
 from geneticengine.grammar.grammar import Grammar
 from geneticengine.grammar.metahandlers.base import MetaHandlerGenerator
 from geneticengine.random.sources import RandomSource
@@ -26,6 +25,7 @@ class Parent(MetaHandlerGenerator):
     In func, you must ensure that None is handled or guarantee that the result will never be None.
     If there are multiples parent classes matched it will choose the closest one.
     """
+
     name: str
     callable: Callable[[Any], type]
 
@@ -58,7 +58,7 @@ class Parent(MetaHandlerGenerator):
     ):
         values = [dependent_values[name][1] for name in self.get_parents()]
         t: Any = self.callable(*values)
-        v = rec(Annotated[base_type, t],dependent_values)
+        v = rec(Annotated[base_type, t], dependent_values)
         return v
 
     def __hash__(self):
@@ -66,6 +66,7 @@ class Parent(MetaHandlerGenerator):
 
     def get_parents(self):
         return self.name.split(",")
+
 
 @dataclass
 class Parents(MetaHandlerGenerator):
@@ -85,6 +86,7 @@ class Parents(MetaHandlerGenerator):
     If no matching variable is found, that value will be a empty list.
     In func, you must ensure that empty list is handled or guarantee that the result will never be a empty list.
     """
+
     name: str
     callable: Callable[[Any], type]
 
@@ -100,10 +102,7 @@ class Parents(MetaHandlerGenerator):
         dependent_values: dict[str, Any],
         parent_values: list[dict[str, Any]],
     ):
-        values = [
-            [layer[name] for layer in reversed(parent_values) if name in layer]
-            for name in self.get_parents()
-        ]
+        values = [[layer[name] for layer in reversed(parent_values) if name in layer] for name in self.get_parents()]
         t: Any = self.callable(*values)
         v = rec(Annotated[base_type, t])
         return v
@@ -117,7 +116,7 @@ class Parents(MetaHandlerGenerator):
     ):
         values = [dependent_values[name][1] for name in self.get_parents()]
         t: Any = self.callable(*values)
-        v = rec(Annotated[base_type, t],dependent_values)
+        v = rec(Annotated[base_type, t], dependent_values)
         return v
 
     def __hash__(self):

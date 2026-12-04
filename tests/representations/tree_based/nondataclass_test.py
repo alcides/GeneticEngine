@@ -4,9 +4,7 @@ from geneticengine.grammar.decorators import abstract
 from geneticengine.grammar.grammar import extract_grammar
 from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.tree.initializations import MaxDepthDecider
-from geneticengine.representations.tree.treebased import tree_crossover
-from geneticengine.representations.tree.treebased import tree_mutate
-from geneticengine.representations.tree.treebased import random_node
+from geneticengine.representations.tree.treebased import random_node, tree_crossover, tree_mutate
 
 
 @abstract

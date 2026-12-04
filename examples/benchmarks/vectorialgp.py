@@ -1,20 +1,16 @@
 from __future__ import annotations
+
 from abc import ABC
 from dataclasses import dataclass
 from typing import Annotated, Any
 
-
 import numpy as np
-
 from sklearn.metrics import mean_squared_error
 
 from examples.benchmarks.benchmark import Benchmark, example_run
-from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.grammar.grammar import Grammar
+from geneticengine.grammar.grammar import Grammar, extract_grammar
 from geneticengine.grammar.metahandlers.ints import IntRange
-from geneticengine.problems import Problem
-from geneticengine.problems import SingleObjectiveProblem
-
+from geneticengine.problems import Problem, SingleObjectiveProblem
 
 # Load Dataset
 dataset = [

@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Generic, TypeVar
-from typing import Protocol
-from typing import runtime_checkable
+from typing import Any, Generic, Protocol, TypeVar, runtime_checkable
 
 from geneticengine.grammar.utils import get_arguments
 
@@ -40,7 +38,6 @@ T = TypeVar("T")
 
 
 class GengyList(list, Generic[T]):
-
     def __init__(self, typ, vals):
         super().__init__(vals)
         self.typ = typ

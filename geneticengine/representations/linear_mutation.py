@@ -74,9 +74,7 @@ class UMAD(LinearGenomeMutation[T]):
         if min_length < 0:
             raise ValueError(f"min_length must be >= 0, got {min_length}")
         self.addition_rate = addition_rate
-        self.deletion_rate = (
-            size_neutral_deletion_rate(addition_rate) if deletion_rate is None else deletion_rate
-        )
+        self.deletion_rate = size_neutral_deletion_rate(addition_rate) if deletion_rate is None else deletion_rate
         if not (0.0 <= self.deletion_rate <= 1.0):
             raise ValueError(f"deletion_rate must be in [0, 1], got {self.deletion_rate}")
         self.min_length = min_length

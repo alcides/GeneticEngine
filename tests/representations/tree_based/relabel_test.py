@@ -3,11 +3,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Annotated
 
-
 from geneticengine.grammar.decorators import abstract
 from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.representations.tree.utils import relabel_nodes_of_trees
 from geneticengine.grammar.metahandlers.lists import ListSizeBetween
+from geneticengine.representations.tree.utils import relabel_nodes_of_trees
 
 
 @abstract

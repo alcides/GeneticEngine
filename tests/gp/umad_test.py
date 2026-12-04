@@ -1,7 +1,6 @@
 import pytest
 
-from geneticengine.algorithms.gp.operators.umad import sarms_mutate
-from geneticengine.algorithms.gp.operators.umad import umad_mutate
+from geneticengine.algorithms.gp.operators.umad import sarms_mutate, umad_mutate
 from geneticengine.random.sources import NativeRandomSource
 
 

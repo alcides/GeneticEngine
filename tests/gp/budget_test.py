@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from abc import ABC
 from dataclasses import dataclass
+
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.evaluation.budget import EvaluationBudget
-
 from geneticengine.grammar.grammar import extract_grammar
 from geneticengine.problems import LazyMultiObjectiveProblem, SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource

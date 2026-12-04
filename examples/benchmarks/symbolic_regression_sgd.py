@@ -8,7 +8,6 @@ import sympy
 
 from geml.constant_optimization import fit_constants
 
-
 if __name__ == "__main__":
     x = sympy.Symbol("x")
     samples = np.linspace(-2.0, 2.0, 128)

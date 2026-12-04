@@ -2,17 +2,10 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from examples.progsys.utils import get_data
-from examples.progsys.utils import import_embedded
-
+from examples.progsys.utils import get_data, import_embedded
+from geml.grammars.coding.numbers import Literal, Mul, Number, Plus, SafeDiv, Var
 from geml.simplegp import SimpleGP
 from geneticengine.grammar.grammar import extract_grammar
-from geml.grammars.coding.numbers import Literal
-from geml.grammars.coding.numbers import Mul
-from geml.grammars.coding.numbers import Number
-from geml.grammars.coding.numbers import Plus
-from geml.grammars.coding.numbers import SafeDiv
-from geml.grammars.coding.numbers import Var
 from geneticengine.grammar.metahandlers.vars import VarRange
 
 # ===================================

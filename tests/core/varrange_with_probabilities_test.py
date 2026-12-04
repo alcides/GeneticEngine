@@ -1,6 +1,5 @@
 from typing import Any, Callable, Generator
 
-
 from geneticengine.grammar.metahandlers.vars import VarRangeWithProbabilities
 from geneticengine.random.sources import NativeRandomSource
 

@@ -1,12 +1,14 @@
-import numpy as np
-import pytest
-from typing import List
-from geneticengine.evaluation.sequential import SequentialEvaluator
-from geneticengine.problems import MultiObjectiveProblem, Fitness
-from geneticengine.solutions.individual import PhenotypicIndividual
-
 # Delayed import to avoid circular import issues
 import importlib
+from typing import List
+
+import numpy as np
+import pytest
+
+from geneticengine.evaluation.sequential import SequentialEvaluator
+from geneticengine.problems import Fitness, MultiObjectiveProblem
+from geneticengine.solutions.individual import PhenotypicIndividual
+
 
 class DummyProblem(MultiObjectiveProblem):
     def __init__(self, minimize: list[bool]):
@@ -14,6 +16,7 @@ class DummyProblem(MultiObjectiveProblem):
 
     def number_of_objectives(self) -> int:
         return 3
+
     def is_better(self, f1: Fitness, f2: Fitness) -> bool:
         return f1.fitness_components > f2.fitness_components
 
@@ -37,7 +40,8 @@ class DummyIndividual(PhenotypicIndividual):
 
 
 @pytest.mark.parametrize(
-    "max_sample_size, percent, target_size", [
+    "max_sample_size, percent, target_size",
+    [
         (3, 1.0, 1),
         (2, 0.5, 2),
     ],

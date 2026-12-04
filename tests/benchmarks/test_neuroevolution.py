@@ -1,7 +1,4 @@
-from examples.benchmarks.neuroevolution import AndBenchmark
-from examples.benchmarks.neuroevolution import NeuralNetwork
-from examples.benchmarks.neuroevolution import XorBenchmark
-from examples.benchmarks.neuroevolution import xor_fitness
+from examples.benchmarks.neuroevolution import AndBenchmark, NeuralNetwork, XorBenchmark, xor_fitness
 
 
 def test_neuroevolution_grammars_are_constructible():

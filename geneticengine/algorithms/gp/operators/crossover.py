@@ -1,13 +1,14 @@
 from __future__ import annotations
+
 import logging
 from typing import Iterator
 
-from geneticengine.solutions.individual import Individual, PhenotypicIndividual
 from geneticengine.algorithms.gp.structure import GeneticStep
+from geneticengine.evaluation import Evaluator
 from geneticengine.problems import Problem
 from geneticengine.random.sources import RandomSource
-from geneticengine.representations.api import RepresentationWithCrossover, Representation
-from geneticengine.evaluation import Evaluator
+from geneticengine.representations.api import Representation, RepresentationWithCrossover
+from geneticengine.solutions.individual import Individual, PhenotypicIndividual
 
 logger = logging.getLogger(__name__)
 

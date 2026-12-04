@@ -199,9 +199,7 @@ class FixedEgyptianFractionBenchmark(_IntegerExpressionBenchmark):
         self.problem = SingleObjectiveProblem(
             minimize=True,
             target=0,
-            fitness_function=lambda candidate: _unit_fraction_error(
-                candidate.evaluate((7, 0)), Fraction(1, 7), {7}
-            ),
+            fitness_function=lambda candidate: _unit_fraction_error(candidate.evaluate((7, 0)), Fraction(1, 7), {7}),
         )
 
     def get_problem(self) -> Problem:
@@ -216,9 +214,7 @@ class RationalEgyptianFractionBenchmark(_IntegerExpressionBenchmark):
         self.problem = SingleObjectiveProblem(
             minimize=True,
             target=0,
-            fitness_function=lambda candidate: _unit_fraction_error(
-                candidate.evaluate((5, 12)), target, {5, 12}
-            ),
+            fitness_function=lambda candidate: _unit_fraction_error(candidate.evaluate((5, 12)), target, {5, 12}),
         )
 
     def get_problem(self) -> Problem:

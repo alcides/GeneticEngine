@@ -1,8 +1,10 @@
-from examples.benchmarks.rdf_constraints import GRAPH
-from examples.benchmarks.rdf_constraints import PAPER_BENCHMARKS
-from examples.benchmarks.rdf_constraints import RdfConstraintsBenchmark
-from examples.benchmarks.rdf_constraints import TypeShape
-from examples.benchmarks.rdf_constraints import shape_fitness
+from examples.benchmarks.rdf_constraints import (
+    GRAPH,
+    PAPER_BENCHMARKS,
+    RdfConstraintsBenchmark,
+    TypeShape,
+    shape_fitness,
+)
 
 
 def test_rdf_constraint_grammar_is_constructible():

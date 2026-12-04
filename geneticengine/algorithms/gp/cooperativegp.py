@@ -3,9 +3,7 @@ from typing import Callable, Generic, Optional, TypeVar
 
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.algorithms.gp.operators.initializers import StandardInitializer
-
 from geneticengine.grammar.grammar import Grammar
-
 from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource, RandomSource
 from geneticengine.representations.api import Representation

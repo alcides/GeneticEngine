@@ -1,19 +1,17 @@
 from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Annotated
 
 import numpy as np
 
-
 from examples.benchmarks.benchmark import Benchmark, example_run
-from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.grammar.grammar import Grammar
+from geneticengine.grammar.grammar import Grammar, extract_grammar
 from geneticengine.grammar.metahandlers.ints import IntRange
 from geneticengine.grammar.metahandlers.lists import ListSizeBetween
 from geneticengine.grammar.metahandlers.vars import VarRange
 from geneticengine.problems import MultiObjectiveProblem, Problem
-
 
 X = Annotated[int, IntRange(5, 95)]
 Y = Annotated[int, IntRange(3, 5)]
@@ -28,7 +26,6 @@ H = Annotated[int, IntRange(2, 3)]
 
 
 class Chunk(ABC):
-
     @abstractmethod
     def centrail_point(self) -> list[tuple[float, float]]: ...
 

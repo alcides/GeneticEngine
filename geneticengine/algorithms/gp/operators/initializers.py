@@ -1,11 +1,12 @@
 from __future__ import annotations
+
 from typing import Iterator
 
-from geneticengine.solutions.individual import PhenotypicIndividual
 from geneticengine.algorithms.gp.structure import PopulationInitializer
 from geneticengine.problems import Problem
 from geneticengine.random.sources import RandomSource
 from geneticengine.representations.api import Representation
+from geneticengine.solutions.individual import PhenotypicIndividual
 
 
 class HalfAndHalfInitializer(PopulationInitializer):

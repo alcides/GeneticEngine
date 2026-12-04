@@ -37,13 +37,14 @@ def example_run(b: Benchmark):
         f"Fitness of {best.get_fitness(problem)} by genotype: {best} with phenotype: {best.get_phenotype()}",
     )
 
+
 def example_run_enumerative(b: Benchmark):
     problem = b.get_problem()
     grammar = b.get_grammar()
     alg = EnumerativeSearch(
         problem=problem,
         budget=EvaluationBudget(1000000),
-        grammar= grammar,
+        grammar=grammar,
         tracker=ProgressTracker(problem, recorders=[PopulationRecorder()]),
     )
     best = alg.search()[0]

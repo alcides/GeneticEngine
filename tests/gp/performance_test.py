@@ -1,9 +1,10 @@
 import pytest
+from utils.benchmark_grammars_test import Root, grammar
+
 from geneticengine.algorithms.gp.operators.crossover import GenericCrossoverStep
 from geneticengine.algorithms.gp.operators.mutation import GenericMutationStep
 from geneticengine.evaluation.sequential import SequentialEvaluator
 from geneticengine.problems import SingleObjectiveProblem
-
 from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.common import GenericPopulationInitializer
 from geneticengine.representations.grammatical_evolution.dynamic_structured_ge import (
@@ -31,9 +32,7 @@ from geneticengine.representations.tree.treebased import (
     TreeBasedRepresentation,
     random_tree,
 )
-
 from geneticengine.solutions.individual import Individual
-from utils.benchmark_grammars_test import Root, grammar
 
 
 def force_generation_of_population(pop: list[Individual]):

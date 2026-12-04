@@ -1,15 +1,18 @@
 from __future__ import annotations
+
 from abc import ABC
 from dataclasses import dataclass
 from typing import Annotated, Any
-from geneticengine.representations.tree.initializations import MaxDepthDecider
-from geneticengine.solutions.individual import PhenotypicIndividual
 
 from geneticengine.grammar.grammar import Grammar, extract_grammar
-from geneticengine.random.sources import NativeRandomSource, RandomSource
-from geneticengine.representations.grammatical_evolution.ge import ExtensibleGrammaticalEvolutionRepresentation
-from geneticengine.representations.grammatical_evolution.ge import GrammaticalEvolutionRepresentation
 from geneticengine.grammar.metahandlers.base import MetaHandlerGenerator
+from geneticengine.random.sources import NativeRandomSource, RandomSource
+from geneticengine.representations.grammatical_evolution.ge import (
+    ExtensibleGrammaticalEvolutionRepresentation,
+    GrammaticalEvolutionRepresentation,
+)
+from geneticengine.representations.tree.initializations import MaxDepthDecider
+from geneticengine.solutions.individual import PhenotypicIndividual
 
 
 class RandomDNA(MetaHandlerGenerator):
@@ -26,7 +29,7 @@ class RandomDNA(MetaHandlerGenerator):
         base_type: type,
         rec: Any,
         dependent_values: dict[str, Any],
-        parent_values: list[dict[str,Any]],
+        parent_values: list[dict[str, Any]],
     ):
         sequence = "".join(random.choice(self.nucleotides) for _ in range(self.size))
         return sequence

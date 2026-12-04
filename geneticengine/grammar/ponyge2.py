@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import ast
+import re
 from dataclasses import dataclass, make_dataclass
 from pathlib import Path
-import re
 from typing import Annotated, Any, Mapping
 
 from geneticengine.grammar.decorators import abstract

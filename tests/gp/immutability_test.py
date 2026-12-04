@@ -1,29 +1,28 @@
 from __future__ import annotations
-from abc import ABC
 
+from abc import ABC
 from dataclasses import dataclass
 from typing import Annotated
-from geneticengine.representations.tree.initializations import MaxDepthDecider
-from geneticengine.solutions.individual import PhenotypicIndividual
-from geneticengine.algorithms.gp.operators.crossover import GenericCrossoverStep
-from geneticengine.algorithms.gp.operators.selection import TournamentSelection
-from geneticengine.problems import SingleObjectiveProblem
-from geneticengine.representations.grammatical_evolution.ge import GrammaticalEvolutionRepresentation
 
 import pytest
 
-from geneticengine.grammar.decorators import abstract
+from geneticengine.algorithms.gp.gp import default_generic_programming_step
+from geneticengine.algorithms.gp.operators.crossover import GenericCrossoverStep
+from geneticengine.algorithms.gp.operators.mutation import GenericMutationStep
+from geneticengine.algorithms.gp.operators.selection import TournamentSelection
 from geneticengine.evaluation.sequential import SequentialEvaluator
+from geneticengine.grammar.decorators import abstract
 from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.random.sources import NativeRandomSource
-from geneticengine.representations.tree.treebased import TreeBasedRepresentation
 from geneticengine.grammar.metahandlers.floats import FloatRange
-from geneticengine.grammar.metahandlers.ints import IntervalRange
-from geneticengine.grammar.metahandlers.ints import IntRange
+from geneticengine.grammar.metahandlers.ints import IntervalRange, IntRange
 from geneticengine.grammar.metahandlers.lists import ListSizeBetween
 from geneticengine.grammar.metahandlers.vars import VarRange
-from geneticengine.algorithms.gp.operators.mutation import GenericMutationStep
-from geneticengine.algorithms.gp.gp import default_generic_programming_step
+from geneticengine.problems import SingleObjectiveProblem
+from geneticengine.random.sources import NativeRandomSource
+from geneticengine.representations.grammatical_evolution.ge import GrammaticalEvolutionRepresentation
+from geneticengine.representations.tree.initializations import MaxDepthDecider
+from geneticengine.representations.tree.treebased import TreeBasedRepresentation
+from geneticengine.solutions.individual import PhenotypicIndividual
 
 
 @abstract

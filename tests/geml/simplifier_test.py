@@ -1,16 +1,16 @@
 """Tests for the expression simplifier using egglog equality saturation."""
 
 from geml.grammars.symbolic_regression import (
-    Expression,
-    Plus,
-    Mult,
-    Sin,
     Cos,
-    Pi,
     E,
-    Zero,
-    One,
+    Expression,
     FloatLiteral,
+    Mult,
+    One,
+    Pi,
+    Plus,
+    Sin,
+    Zero,
     make_var,
 )
 from geml.simplifier import simplify
@@ -36,21 +36,23 @@ def assert_expressions_equivalent(expr1: Expression, expr2: Expression, toleranc
     # Convert to sympy and simplify
     try:
         sympy1 = sympy.sympify(
-            expr1.to_sympy(), locals={
-                'sin': sympy.sin,
-                'cos': sympy.cos,
-                'log': sympy.log,
-                'pi': sympy.pi,
-                'e': sympy.E,
+            expr1.to_sympy(),
+            locals={
+                "sin": sympy.sin,
+                "cos": sympy.cos,
+                "log": sympy.log,
+                "pi": sympy.pi,
+                "e": sympy.E,
             },
         )
         sympy2 = sympy.sympify(
-            expr2.to_sympy(), locals={
-                'sin': sympy.sin,
-                'cos': sympy.cos,
-                'log': sympy.log,
-                'pi': sympy.pi,
-                'e': sympy.E,
+            expr2.to_sympy(),
+            locals={
+                "sin": sympy.sin,
+                "cos": sympy.cos,
+                "log": sympy.log,
+                "pi": sympy.pi,
+                "e": sympy.E,
             },
         )
 

@@ -6,10 +6,10 @@ from dataclasses import dataclass
 import pytest
 
 from geneticengine.grammar.grammar import extract_grammar
+from geneticengine.grammar.utils import get_arguments
 from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.tree.initializations import MaxDepthDecider
 from geneticengine.representations.tree.treebased import random_node
-from geneticengine.grammar.utils import get_arguments
 
 
 class Root(ABC):

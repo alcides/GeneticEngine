@@ -3,8 +3,8 @@ from itertools import islice
 from os import cpu_count
 from typing import Any, Generator, Iterable
 
-from geneticengine.problems import Fitness, InvalidFitnessException, Problem
 from geneticengine.evaluation.api import Evaluator, IndT
+from geneticengine.problems import Fitness, InvalidFitnessException, Problem
 
 
 class ParallelEvaluator(Evaluator):

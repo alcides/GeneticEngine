@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-
 # *****************************************************************************
 # Helper Code
 # *****************************************************************************
@@ -105,7 +104,7 @@ def fitnessTrainingCase(i, o, evolved_function):
 def fitness(inval, outval, evolved_function):
     error = []
     cases = []
-    for (i, o) in zip(inval, outval):
+    for i, o in zip(inval, outval):
         values = fitnessTrainingCase(i, o, evolved_function)
         error.extend(values)
         cases.append(all(v < 0.000000001 for v in values))

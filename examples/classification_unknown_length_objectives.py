@@ -7,18 +7,12 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
+from geml.grammars.basic_math import SafeDiv, SafeLog, SafeSqrt
+from geml.grammars.sgp import Mul, Number, Plus, Var
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.evaluation.budget import EvaluationBudget
 from geneticengine.grammar.decorators import abstract
-from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.grammar.grammar import Grammar
-from geml.grammars.basic_math import SafeDiv
-from geml.grammars.basic_math import SafeLog
-from geml.grammars.basic_math import SafeSqrt
-from geml.grammars.sgp import Mul
-from geml.grammars.sgp import Number
-from geml.grammars.sgp import Plus
-from geml.grammars.sgp import Var
+from geneticengine.grammar.grammar import Grammar, extract_grammar
 from geneticengine.grammar.metahandlers.vars import VarRange
 from geneticengine.problems import LazyMultiObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource

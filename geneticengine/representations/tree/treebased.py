@@ -1,15 +1,15 @@
 from __future__ import annotations
 
-from typing import Any
-from typing import TypeVar
+from typing import Any, TypeVar
 
 from geneticengine.grammar.grammar import Grammar
 from geneticengine.grammar.metahandlers.base import MetaHandlerGenerator
+from geneticengine.grammar.utils import get_arguments, get_generic_parameter, has_annotated_mutation, is_metahandler
 from geneticengine.random.sources import RandomSource
 from geneticengine.representations.api import (
+    Representation,
     RepresentationWithCrossover,
     RepresentationWithMutation,
-    Representation,
 )
 from geneticengine.representations.tree.initializations import (
     GlobalSynthesisContext,
@@ -22,9 +22,6 @@ from geneticengine.representations.tree.initializations import (
 )
 from geneticengine.representations.tree.utils import relabel_nodes_of_trees
 from geneticengine.solutions.tree import GengyList, TreeNode
-from geneticengine.grammar.utils import get_arguments, is_metahandler
-from geneticengine.grammar.utils import get_generic_parameter
-from geneticengine.grammar.utils import has_annotated_mutation
 
 T = TypeVar("T")
 
@@ -102,7 +99,7 @@ def mutate(
                 current_node=i,
             )
         elif not hasattr(i, "gengy_synthesis_context"):
-            return create_node(global_context, ty, LocalSynthesisContext(0, 0, 0, {},[]), dependent_values, [])
+            return create_node(global_context, ty, LocalSynthesisContext(0, 0, 0, {}, []), dependent_values, [])
         else:
             options = []
             if source_material and source_material[0] is not None:
@@ -117,13 +114,14 @@ def mutate(
         nargs = []
         dependent_values = {}
         ctx = i.gengy_synthesis_context
-        nctx = LocalSynthesisContext(ctx.depth + 1, ctx.nodes + 1, ctx.expansions + 1, dependent_values={}, parent_values=[])
+        nctx = LocalSynthesisContext(
+            ctx.depth + 1, ctx.nodes + 1, ctx.expansions + 1, dependent_values={}, parent_values=[]
+        )
 
         seen = 0
         mutated: list[str] = []
 
         for arg, (parn, part) in zip(i.gengy_init_values, get_arguments(type(i))):
-
             should_mutate = False
             if seen < node_to_mutate <= seen + get_weighted_nodes(arg):
                 should_mutate = True
@@ -136,7 +134,9 @@ def mutate(
 
             if should_mutate:
                 mutated.append(parn)
-                narg = mutate(global_context, arg, part, dependent_values=dependent_values, depth=depth + 1, max_depth=max_depth)
+                narg = mutate(
+                    global_context, arg, part, dependent_values=dependent_values, depth=depth + 1, max_depth=max_depth
+                )
             else:
                 narg = arg
             seen += get_weighted_nodes(arg)

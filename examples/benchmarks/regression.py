@@ -1,23 +1,17 @@
 from __future__ import annotations
 
-
 import numpy as np
-
 from sklearn.metrics import r2_score
 
 from examples.benchmarks.benchmark import Benchmark, example_run
 from examples.benchmarks.datasets import get_vladislavleva
-from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.grammar.grammar import Grammar
-from geneticengine.problems import Problem
-from geneticengine.problems import SingleObjectiveProblem
-
 from geml.common import forward_dataset
 from geml.grammars.symbolic_regression import Expression, components, make_var
+from geneticengine.grammar.grammar import Grammar, extract_grammar
+from geneticengine.problems import Problem, SingleObjectiveProblem
 
 
 class RegressionBenchmark(Benchmark):
-
     def __init__(self, X, y, feature_names):
         self.setup_problem(X, y)
         self.setup_grammar(feature_names)

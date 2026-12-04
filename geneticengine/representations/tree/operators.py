@@ -1,19 +1,20 @@
 from __future__ import annotations
+
 from typing import Callable, Iterator
 
+from geneticengine.algorithms.gp.structure import PopulationInitializer
 from geneticengine.exceptions import GeneticEngineError
+from geneticengine.problems import Problem
+from geneticengine.random.sources import RandomSource
+from geneticengine.representations.api import Representation
 from geneticengine.representations.tree.initializations import (
     FullDecider,
     MaxDepthDecider,
     PTC2Decider,
     SynthesisDecider,
 )
-from geneticengine.solutions.individual import Individual, PhenotypicIndividual
-from geneticengine.algorithms.gp.structure import PopulationInitializer
-from geneticengine.problems import Problem
-from geneticengine.random.sources import RandomSource
-from geneticengine.representations.api import Representation
 from geneticengine.representations.tree.treebased import TreeBasedRepresentation
+from geneticengine.solutions.individual import Individual, PhenotypicIndividual
 from geneticengine.solutions.tree import TreeNode
 
 

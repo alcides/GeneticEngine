@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from geneticengine.grammar.decorators import abstract
 from geml.grammars.sgp import Number
+from geneticengine.grammar.decorators import abstract
 
 
 @abstract

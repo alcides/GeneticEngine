@@ -1,6 +1,6 @@
+import functools
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-import functools
 from typing import Annotated, Any
 
 from geneticengine.grammar.decorators import weight
@@ -21,7 +21,6 @@ def make_grammar(feature_names: list[str], classes: list[Any]) -> tuple[list[typ
             return f"Class={self.value}"
 
     class BExpression(ABC):
-
         @abstractmethod
         def to_numpy(self) -> str: ...
 
@@ -29,7 +28,6 @@ def make_grammar(feature_names: list[str], classes: list[Any]) -> tuple[list[typ
             return self.to_numpy()
 
     class Expression(ABC):
-
         @abstractmethod
         def to_numpy(self) -> str: ...
 
@@ -68,42 +66,36 @@ def make_grammar(feature_names: list[str], classes: list[Any]) -> tuple[list[typ
     @weight(5)
     @dataclass
     class Pi(Expression):
-
         def to_numpy(self) -> str:
             return "np.pi"
 
     @weight(5)
     @dataclass
     class E(Expression):
-
         def to_numpy(self) -> str:
             return "np.e"
 
     @weight(25)
     @dataclass
     class Zero(Expression):
-
         def to_numpy(self) -> str:
             return "0.0"
 
     @weight(25)
     @dataclass
     class One(Expression):
-
         def to_numpy(self) -> str:
             return "1.0"
 
     @weight(25)
     @dataclass
     class Two(Expression):
-
         def to_numpy(self) -> str:
             return "2.0"
 
     @weight(25)
     @dataclass
     class Ten(Expression):
-
         def to_numpy(self) -> str:
             return "10.0"
 

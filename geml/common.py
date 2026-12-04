@@ -1,25 +1,21 @@
-from abc import abstractmethod
 import abc
+from abc import abstractmethod
 from typing import Any
 
 import numpy as np
-
 import pandas as pd
-from sklearn.base import BaseEstimator, check_is_fitted, _fit_context
+from sklearn.base import BaseEstimator, _fit_context, check_is_fitted
 from sklearn.exceptions import FitFailedWarning
 from sklearn.metrics import r2_score
 from sklearn.utils.validation import validate_data
 
+from geml.grammars.symbolic_regression import Expression as SymbolicRegressionExpression
 from geneticengine.evaluation.budget import SearchBudget, TimeBudget
 from geneticengine.evaluation.recorder import SearchRecorder
 from geneticengine.grammar.grammar import Grammar
-from geneticengine.problems import Problem
-from geneticengine.random.sources import RandomSource
+from geneticengine.problems import Problem, SingleObjectiveProblem
+from geneticengine.random.sources import NativeRandomSource, RandomSource
 from geneticengine.solutions.individual import Individual
-
-from geml.grammars.symbolic_regression import Expression as SymbolicRegressionExpression
-from geneticengine.problems import SingleObjectiveProblem
-from geneticengine.random.sources import NativeRandomSource
 
 
 class PopulationRecorder(SearchRecorder):
@@ -184,7 +180,6 @@ class GeneticEngineEstimator(GEBaseEstimator):
         budget: SearchBudget,
         population_recorder: PopulationRecorder,
     ) -> list[Individual] | None: ...
-
 
     def correlation_weights(self, feature_names: list[str], data, target) -> list[float]:
 

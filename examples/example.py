@@ -3,22 +3,18 @@ from __future__ import annotations
 from random import random
 from typing import Annotated
 
+from geml.grammars.basic_math import SafeDiv
+from geml.grammars.sgp import Literal, Mul, Number, Plus, Var
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.algorithms.hill_climbing import HC
 from geneticengine.algorithms.random_search import RandomSearch
 from geneticengine.evaluation.budget import TimeBudget
 from geneticengine.grammar.grammar import extract_grammar
+from geneticengine.grammar.metahandlers.vars import VarRange
 from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.tree.initializations import MaxDepthDecider
 from geneticengine.representations.tree.treebased import TreeBasedRepresentation
-from geml.grammars.basic_math import SafeDiv
-from geml.grammars.sgp import Literal
-from geml.grammars.sgp import Mul
-from geml.grammars.sgp import Number
-from geml.grammars.sgp import Plus
-from geml.grammars.sgp import Var
-from geneticengine.grammar.metahandlers.vars import VarRange
 
 # ===================================
 # This is a simple example on how to use GeneticEngine to solve a GP problem.

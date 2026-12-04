@@ -7,9 +7,6 @@ from typing import Annotated, Iterator
 import pytest
 
 from geneticengine.algorithms.gp.gp import default_generic_programming_step
-from geneticengine.representations.api import Representation
-from geneticengine.representations.tree.initializations import MaxDepthDecider
-from geneticengine.solutions.individual import PhenotypicIndividual
 from geneticengine.algorithms.gp.operators.combinators import SequenceStep
 from geneticengine.algorithms.gp.operators.crossover import GenericCrossoverStep
 from geneticengine.algorithms.gp.operators.mutation import GenericMutationStep
@@ -18,10 +15,13 @@ from geneticengine.algorithms.gp.structure import GeneticStep
 from geneticengine.evaluation import Evaluator
 from geneticengine.evaluation.sequential import SequentialEvaluator
 from geneticengine.grammar.grammar import extract_grammar
+from geneticengine.grammar.metahandlers.lists import ListSizeBetween
 from geneticengine.problems import Fitness, Problem, SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource, RandomSource
+from geneticengine.representations.api import Representation
+from geneticengine.representations.tree.initializations import MaxDepthDecider
 from geneticengine.representations.tree.treebased import TreeBasedRepresentation
-from geneticengine.grammar.metahandlers.lists import ListSizeBetween
+from geneticengine.solutions.individual import PhenotypicIndividual
 
 
 class Alt(ABC):
@@ -76,7 +76,7 @@ class TestPreCache:
         problem = SingleObjectiveProblem(fitness_function=fitness_function)
         population_size = 1000
 
-        initial_population : list[PhenotypicIndividual] = [
+        initial_population: list[PhenotypicIndividual] = [
             PhenotypicIndividual(genotype=rep.create_genotype(r), representation=rep) for _ in range(population_size)
         ]
 

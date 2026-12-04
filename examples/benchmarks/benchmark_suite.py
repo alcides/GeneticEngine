@@ -1,14 +1,18 @@
 from examples.benchmarks.classification import ClassificationBenchmark
 from examples.benchmarks.classification_lexicase import ClassificationLexicaseBenchmark
 from examples.benchmarks.datasets import get_banknote, get_game_of_life, get_vladislavleva
-from examples.benchmarks.domino import DominoBenchmark, blacks, top_target, side_target
+from examples.benchmarks.domino import DominoBenchmark, blacks, side_target, top_target
 from examples.benchmarks.game_of_life_vectorial import GameOfLifeVectorialBenchmark
+from examples.benchmarks.lambda_calculus import LambdaCalculusBenchmark
+from examples.benchmarks.mario_level import MarioBenchmark
+from examples.benchmarks.median import MedianBenchmark
+from examples.benchmarks.pell import PellsEquationBenchmark
+from examples.benchmarks.pymax import PyMaxBenchmark
 from examples.benchmarks.regression import RegressionBenchmark
 from examples.benchmarks.regression_lexicase import RegressionLexicaseBenchmark
-from examples.benchmarks.string_match import StringMatchBenchmark
 from examples.benchmarks.santafe import SantaFeBenchmark, map
+from examples.benchmarks.string_match import StringMatchBenchmark
 from examples.benchmarks.vectorialgp import VectorialGPBenchmark, dataset
-from examples.benchmarks.pymax import PyMaxBenchmark
 from geml.common import PopulationRecorder
 from geneticengine.algorithms.random_search import RandomSearch
 from geneticengine.evaluation.budget import TimeBudget
@@ -17,11 +21,6 @@ from geneticengine.evaluation.tracker import ProgressTracker
 from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.tree.initializations import ProgressivelyTerminalDecider
 from geneticengine.representations.tree.treebased import TreeBasedRepresentation
-from examples.benchmarks.mario_level import MarioBenchmark
-from examples.benchmarks.lambda_calculus import LambdaCalculusBenchmark
-from examples.benchmarks.median import MedianBenchmark
-from examples.benchmarks.pell import PellsEquationBenchmark
-
 
 banknote = get_banknote()
 vladislavleva = get_vladislavleva()

@@ -1,18 +1,16 @@
 from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Annotated
 
 import numpy as np
 
-
 from examples.benchmarks.benchmark import Benchmark, example_run
-from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.grammar.grammar import Grammar
+from geneticengine.grammar.grammar import Grammar, extract_grammar
 from geneticengine.grammar.metahandlers.ints import IntRange
 from geneticengine.grammar.metahandlers.lists import ListSizeBetween
-from geneticengine.problems import Problem
-from geneticengine.problems import SingleObjectiveProblem
+from geneticengine.problems import Problem, SingleObjectiveProblem
 
 blacks = [
     (0, 6),
@@ -62,7 +60,6 @@ class DominoHorizontal(Domino):
 
 @dataclass
 class Board:
-
     dominos: Annotated[list[Domino], ListSizeBetween(22, 22)]
 
     def __str__(self):
@@ -114,7 +111,11 @@ class DominoBenchmark(Benchmark):
                 (
                     elem
                     if elem > p_black
-                    else 0 if elem == p_black else p_not_visited if elem == 0 else (elem - 1) * p_overlap
+                    else 0
+                    if elem == p_black
+                    else p_not_visited
+                    if elem == 0
+                    else (elem - 1) * p_overlap
                 )
                 for elem in board.flatten()
             ]

@@ -1,8 +1,9 @@
 from abc import ABC, abstractmethod
 
 from sklearn.base import BaseEstimator
+
 from geml.common import GeneticEngineEstimator, PopulationRecorder
-from geml.grammars.symbolic_regression import make_var, components, Expression
+from geml.grammars.symbolic_regression import Expression, components, make_var
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.algorithms.hill_climbing import HC
 from geneticengine.algorithms.one_plus_one import OnePlusOne
@@ -33,7 +34,6 @@ class SRBenchRegressor(ABC):
 class GeneticEngineRegressor(
     GeneticEngineEstimator,
 ):
-
     def get_grammar(self, feature_names: list[str], data, target) -> Grammar:
         weights = self.correlation_weights(feature_names, data, target) if self.weight_features_by_correlation else None
         Var = make_var(feature_names, weights=weights, relative_weight=10)
@@ -49,7 +49,6 @@ class GeneticEngineRegressor(
 
 
 class GeneticProgrammingRegressor(GeneticEngineRegressor):
-
     def search(
         self,
         grammar: Grammar,
@@ -73,8 +72,13 @@ class GeneticProgrammingRegressor(GeneticEngineRegressor):
 
 
 class HillClimbingRegressor(GeneticEngineRegressor):
-
-    def __init__(self, max_time: float | int = 1, seed: int = 0, number_of_mutations: int = 5, weight_features_by_correlation: bool = False):
+    def __init__(
+        self,
+        max_time: float | int = 1,
+        seed: int = 0,
+        number_of_mutations: int = 5,
+        weight_features_by_correlation: bool = False,
+    ):
         super().__init__(max_time, seed, weight_features_by_correlation)
         self.number_of_mutations = number_of_mutations
 
@@ -108,7 +112,6 @@ class HillClimbingRegressor(GeneticEngineRegressor):
 
 
 class RandomSearchRegressor(GeneticEngineRegressor):
-
     def search(
         self,
         grammar: Grammar,
@@ -132,7 +135,6 @@ class RandomSearchRegressor(GeneticEngineRegressor):
 
 
 class OnePlusOneRegressor(GeneticEngineRegressor):
-
     def search(
         self,
         grammar: Grammar,

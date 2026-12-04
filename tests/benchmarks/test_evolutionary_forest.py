@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-import numpy as np
 from dataclasses import dataclass
 from typing import get_type_hints
+
+import numpy as np
 
 from examples.benchmarks.evolutionary_forest import EvolutionaryForest, EvolutionaryForestBenchmark
 from geml.grammars.symbolic_regression import Expression, Plus

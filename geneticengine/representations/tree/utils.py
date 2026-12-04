@@ -1,15 +1,13 @@
 from __future__ import annotations
 
+import dataclasses
 from collections import defaultdict
 from typing import Any, Callable, TypeVar
 
 from geneticengine.grammar.decorators import is_builtin
 from geneticengine.grammar.grammar import Grammar
+from geneticengine.grammar.utils import get_arguments, is_abstract, is_terminal
 from geneticengine.solutions.tree import TreeNode
-from geneticengine.grammar.utils import get_arguments
-from geneticengine.grammar.utils import is_abstract
-from geneticengine.grammar.utils import is_terminal
-import dataclasses
 
 
 def relabel_nodes(

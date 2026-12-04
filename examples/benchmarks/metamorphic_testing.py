@@ -7,9 +7,9 @@ how follow-up inputs can add behavioral constraints without additional labels.
 
 from __future__ import annotations
 
+import math
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-import math
 from typing import Annotated
 
 from examples.benchmarks.benchmark import Benchmark, example_run
@@ -74,8 +74,7 @@ class MetamorphicTestingBenchmark(Benchmark):
     def fitness(self, expression: ScalarExpression) -> float:
         labeled_error = sum((expression.evaluate(x) - y) ** 2 for x, y in self.labeled_cases)
         metamorphic_error = sum(
-            abs(expression.evaluate(x) - expression.evaluate(x + 2 * math.pi))
-            for x in self.base_inputs
+            abs(expression.evaluate(x) - expression.evaluate(x + 2 * math.pi)) for x in self.base_inputs
         )
         return labeled_error + metamorphic_error
 
