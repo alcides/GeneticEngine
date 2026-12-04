@@ -2,17 +2,19 @@ from __future__ import annotations
 
 from typing import Any, Iterator, Sequence
 
-from geneticengine.solutions.individual import PhenotypicIndividual, Individual
+import numpy as np
+
 from geneticengine.algorithms.gp.structure import GeneticStep
-from geneticengine.problems import Problem
-from geneticengine.random.sources import RandomSource
-from geneticengine.representations.api import Representation
 from geneticengine.evaluation import Evaluator
 from geneticengine.grammar import Grammar
-from geneticengine.solutions.tree import TreeNode
-from geneticengine.representations.tree.treebased import TreeBasedRepresentation
+from geneticengine.problems import Problem
 from geneticengine.problems.helpers import non_dominated
-import numpy as np
+from geneticengine.random.sources import RandomSource
+from geneticengine.representations.api import Representation
+from geneticengine.representations.tree.treebased import TreeBasedRepresentation
+from geneticengine.solutions.individual import Individual, PhenotypicIndividual
+from geneticengine.solutions.tree import TreeNode
+
 
 class WeightLearningStep(GeneticStep):
     """Applies weight learning to the grammar with a given learning rate."""
@@ -93,6 +95,7 @@ class WeightLearningStep(GeneticStep):
 
         return iter(candidates)
 
+
 class ConditionalWeightLearningStep(GeneticStep):
     """
     A genetic step that applies weight learning using only individuals
@@ -137,7 +140,8 @@ class ConditionalWeightLearningStep(GeneticStep):
             return
 
         individuals_for_learning = [
-            ind for ind in pareto_front
+            ind
+            for ind in pareto_front
             if np.mean(ind.get_fitness(problem).fitness_components) >= self.fitness_threshold
         ]
 
@@ -145,11 +149,13 @@ class ConditionalWeightLearningStep(GeneticStep):
             assert isinstance(representation, TreeBasedRepresentation)
 
             probs = self.internal_weight_learning_step.compute_production_probabilities(
-                individuals_for_learning, representation.grammar,
+                individuals_for_learning,
+                representation.grammar,
             )
 
             representation.grammar = representation.grammar.update_weights(
-                self.internal_weight_learning_step.learning_rate, probs,
+                self.internal_weight_learning_step.learning_rate,
+                probs,
             )
 
         yield from candidates

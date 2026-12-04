@@ -1,7 +1,7 @@
-from typing import Any, Iterable, Generator
+from typing import Any, Generator, Iterable
 
-from geneticengine.problems import InvalidFitnessException, Problem
 from geneticengine.evaluation.api import Evaluator, IndT
+from geneticengine.problems import InvalidFitnessException, Problem
 
 
 class SequentialEvaluator(Evaluator):

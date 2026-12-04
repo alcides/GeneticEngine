@@ -1,11 +1,13 @@
-from examples.benchmarks.ihtc import IHTCBenchmark
-from examples.benchmarks.ihtc import NurseAssignment
-from examples.benchmarks.ihtc import PatientAssignment
-from examples.benchmarks.ihtc import Timetable
-from examples.benchmarks.ihtc import timetable_fitness
-from examples.benchmarks.ihtc import load_ihtp_instance
-from examples.benchmarks.ihtc import load_ihtp_solution
-from examples.benchmarks.ihtc import validate_ihtp_solution
+from examples.benchmarks.ihtc import (
+    IHTCBenchmark,
+    NurseAssignment,
+    PatientAssignment,
+    Timetable,
+    load_ihtp_instance,
+    load_ihtp_solution,
+    timetable_fitness,
+    validate_ihtp_solution,
+)
 
 
 def valid_timetable():

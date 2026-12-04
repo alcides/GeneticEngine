@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from examples.benchmarks.metamorphic_testing import MetamorphicTestingBenchmark, Sine, Input
+from examples.benchmarks.metamorphic_testing import Input, MetamorphicTestingBenchmark, Sine
 
 
 def test_sine_satisfies_periodic_metamorphic_relation():

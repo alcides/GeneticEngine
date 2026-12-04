@@ -4,14 +4,13 @@ import numpy as np
 
 from examples.benchmarks.benchmark import Benchmark, example_run
 from examples.benchmarks.datasets import get_banknote
-from geneticengine.grammar.grammar import extract_grammar, Grammar
-from geneticengine.problems import MultiObjectiveProblem, Problem
 from geml.common import forward_dataset
 from geml.grammars.ruleset_classification import make_grammar
+from geneticengine.grammar.grammar import Grammar, extract_grammar
+from geneticengine.problems import MultiObjectiveProblem, Problem
 
 
 class ClassificationLexicaseBenchmark(Benchmark):
-
     def __init__(self, X, y, feature_names):
         self.setup_problem(X, y)
         self.setup_grammar(y, feature_names)

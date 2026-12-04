@@ -1,12 +1,12 @@
 import pandas as pd
 from sklearn.metrics import f1_score
+
 from geml.classifiers import (
     GeneticProgrammingClassifier,
     HillClimbingClassifier,
     OnePlusOneClassifier,
     RandomSearchClassifier,
 )
-
 
 DATASET_NAME = "Banknote"
 DATA_FILE_TRAIN = f"examples/data/{DATASET_NAME}/Train.csv"

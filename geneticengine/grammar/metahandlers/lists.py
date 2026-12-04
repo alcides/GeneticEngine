@@ -1,15 +1,15 @@
 from __future__ import annotations
+
 import copy
 from enum import Enum
 from typing import Any, Callable, Generator, TypeVar
 
 from geneticengine.grammar.grammar import Grammar
+from geneticengine.grammar.metahandlers.base import MetaHandlerGenerator
 from geneticengine.grammar.utils import get_generic_parameter, is_generic_list
 from geneticengine.random.sources import RandomSource
 from geneticengine.representations.tree.initializations import SynthesisDecider
 from geneticengine.solutions.tree import GengyList, TreeNode
-from geneticengine.grammar.metahandlers.base import MetaHandlerGenerator
-
 
 T = TypeVar("T")
 
@@ -49,7 +49,7 @@ class ListSizeBetween(MetaHandlerGenerator):
         assert is_generic_list(base_type)
         inner_type = get_generic_parameter(base_type)
         size = random.randint(self.min, self.max)
-        li : list[Any] = []
+        li: list[Any] = []
         parent_values[-1][next(reversed(parent_values[-1]))] = li
         for i in range(size):
             nv = rec(inner_type)

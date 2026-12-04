@@ -1,7 +1,8 @@
-from abc import ABC
 import csv
+from abc import ABC
 from time import monotonic_ns
 from typing import Any, Callable
+
 from geneticengine.problems import Problem
 from geneticengine.solutions import Individual
 

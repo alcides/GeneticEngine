@@ -1,24 +1,28 @@
 from __future__ import annotations
-from abc import ABC
+
 import abc
+import sys
+from abc import ABC
 from dataclasses import dataclass
 from math import log10
-import sys
 from typing import Any, Type, TypeVar
 
-
-from geneticengine.grammar.grammar import INF_VALUE, Grammar
-from geneticengine.random.sources import RandomSource
-from geneticengine.solutions.tree import GengyList, LocalSynthesisContext, TreeNode
-from geneticengine.representations.tree.utils import relabel_nodes_of_trees
-from geneticengine.grammar.utils import get_arguments, is_builtin_class_instance, is_generic_tuple
-from geneticengine.grammar.utils import is_union, get_generic_parameters
-from geneticengine.grammar.utils import get_generic_parameter
-from geneticengine.grammar.utils import is_generic_list
-from geneticengine.grammar.utils import is_metahandler
 from geneticengine.exceptions import GeneticEngineError
+from geneticengine.grammar.grammar import INF_VALUE, Grammar
 from geneticengine.grammar.metahandlers.base import MetaHandlerGenerator, SynthesisException
-
+from geneticengine.grammar.utils import (
+    get_arguments,
+    get_generic_parameter,
+    get_generic_parameters,
+    is_builtin_class_instance,
+    is_generic_list,
+    is_generic_tuple,
+    is_metahandler,
+    is_union,
+)
+from geneticengine.random.sources import RandomSource
+from geneticengine.representations.tree.utils import relabel_nodes_of_trees
+from geneticengine.solutions.tree import GengyList, LocalSynthesisContext, TreeNode
 
 sys.setrecursionlimit(10000)
 
@@ -138,20 +142,14 @@ class PTC2Decider(BaseDecider):
 
     def choose_production_alternatives(self, ty: type, alternatives: list[type], ctx: LocalSynthesisContext) -> type:
         remaining = self.target_size - ctx.nodes - 1
-        feasible = [
-            production
-            for production in alternatives
-            if self._minimum_nodes(production) - 1 <= remaining
-        ]
+        feasible = [production for production in alternatives if self._minimum_nodes(production) - 1 <= remaining]
         if not feasible:
             # The synthesis engine may account for container/field nodes in a
             # context before asking for the final production. In that case,
             # force a terminal production if one exists rather than failing
             # an otherwise valid partial tree.
             feasible = [
-                production
-                for production in alternatives
-                if production not in self.grammar.recursive_prods
+                production for production in alternatives if production not in self.grammar.recursive_prods
             ] or alternatives
         recursive = [production for production in feasible if production in self.grammar.recursive_prods]
         return self.random.choice(recursive if remaining > 0 and recursive else feasible)
@@ -274,11 +272,11 @@ def create_node(
     starting_symbol: type[Any],
     context: LocalSynthesisContext,
     dependent_values: dict[str, Any] | None = None,
-    parent_values: list[dict[str,Any]] | None = None,
+    parent_values: list[dict[str, Any]] | None = None,
     initial_values: dict[str, TreeNode] | None = None,
 ) -> Any:
     dependent_vals: dict[str, Any] = dependent_values if dependent_values is not None else {}
-    parent_vals: list[dict[str,Any]] = parent_values if parent_values is not None else []
+    parent_vals: list[dict[str, Any]] = parent_values if parent_values is not None else []
     initial_vals: dict[str, TreeNode] = initial_values if initial_values is not None else {}
 
     decider = global_context.decider
@@ -296,7 +294,9 @@ def create_node(
     elif is_generic_list(starting_symbol):
         inner_type = get_generic_parameter(starting_symbol)
         length = decider.random_int(0, 10)
-        nctx = LocalSynthesisContext(context.depth + 1, context.nodes + 1, context.expansions + 1, dependent_vals, parent_vals)
+        nctx = LocalSynthesisContext(
+            context.depth + 1, context.nodes + 1, context.expansions + 1, dependent_vals, parent_vals
+        )
         nli = []
         for _ in range(length):
             nv = create_node(global_context, inner_type, nctx)
@@ -314,12 +314,16 @@ def create_node(
                 starting_symbol=typ,
                 dependent_values=dependent_values,
                 parent_values=parent_values,
-                context=LocalSynthesisContext(context.depth, context.nodes, context.expansions + 1, dependent_vals, parent_vals),
+                context=LocalSynthesisContext(
+                    context.depth, context.nodes, context.expansions + 1, dependent_vals, parent_vals
+                ),
                 **kwargs,
             )
             return v
 
-        v = metahandler.generate(global_context.random, global_context.grammar, base_type, recurse, dependent_vals, parent_vals)
+        v = metahandler.generate(
+            global_context.random, global_context.grammar, base_type, recurse, dependent_vals, parent_vals
+        )
         return wrap_result(v, global_context, context)
     elif is_union(starting_symbol):
         t: type = decider.choose_production_alternatives(
@@ -351,7 +355,7 @@ def create_node(
                             parent_vals,
                         ),
                         initial_values=initial_vals,
-                        parent_values= parent_vals,
+                        parent_values=parent_vals,
                     )
                     return wrap_result(v, global_context, context)
                 except SynthesisException:
@@ -361,8 +365,10 @@ def create_node(
             # Normal concrete type (Production)
             args = []
             dependent_values = {}
-            parent_context = parent_vals.copy()+[dependent_values]
-            nctx = LocalSynthesisContext(context.depth + 1, context.nodes + 1, context.expansions + 1, dependent_vals, parent_context)
+            parent_context = parent_vals.copy() + [dependent_values]
+            nctx = LocalSynthesisContext(
+                context.depth + 1, context.nodes + 1, context.expansions + 1, dependent_vals, parent_context
+            )
             for argn, argt in get_arguments(starting_symbol):
                 arg: TreeNode
                 if argn in initial_vals:

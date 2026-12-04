@@ -9,7 +9,6 @@ from typing import Annotated
 from geneticengine.grammar.decorators import abstract
 from geneticengine.grammar.metahandlers.vars import VarRange
 
-
 # Auxiliary lists of letters
 lower_vowel = ["a", "e", "i", "o", "u"]
 upper_vowel = ["A", "E", "I", "O", "U"]

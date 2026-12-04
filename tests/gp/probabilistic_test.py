@@ -1,10 +1,8 @@
 from __future__ import annotations
 
-
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.evaluation.budget import EvaluationBudget
-from geneticengine.grammar.decorators import abstract
-from geneticengine.grammar.decorators import weight
+from geneticengine.grammar.decorators import abstract, weight
 from geneticengine.grammar.grammar import extract_grammar
 from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource

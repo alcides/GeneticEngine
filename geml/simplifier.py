@@ -57,17 +57,20 @@ class MathNum(Expr):
 
 
 def _build_identity_rules():
-    a, = vars_("a", MathNum)
+    (a,) = vars_("a", MathNum)
     zero = MathNum(0.0)
     one = MathNum(1.0)
-    return ruleset(
-        rewrite(a + zero).to(a),
-        rewrite(zero + a).to(a),
-        rewrite(a * one).to(a),
-        rewrite(one * a).to(a),
-        rewrite(a * zero).to(zero),
-        rewrite(zero * a).to(zero),
-    ) * 5
+    return (
+        ruleset(
+            rewrite(a + zero).to(a),
+            rewrite(zero + a).to(a),
+            rewrite(a * one).to(a),
+            rewrite(one * a).to(a),
+            rewrite(a * zero).to(zero),
+            rewrite(zero * a).to(zero),
+        )
+        * 5
+    )
 
 
 IDENTITY_RULES = _build_identity_rules()

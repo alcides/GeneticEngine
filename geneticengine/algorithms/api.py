@@ -1,12 +1,12 @@
 from abc import ABC, abstractmethod
 from typing import Optional
-from geneticengine.evaluation.exceptions import IndividualFoundException
-from geneticengine.evaluation.budget import SearchBudget
 
+from geneticengine.evaluation.budget import SearchBudget
+from geneticengine.evaluation.exceptions import IndividualFoundException
+from geneticengine.evaluation.sequential import SequentialEvaluator
 from geneticengine.evaluation.tracker import (
     ProgressTracker,
 )
-from geneticengine.evaluation.sequential import SequentialEvaluator
 from geneticengine.problems import Problem
 from geneticengine.solutions.individual import Individual
 

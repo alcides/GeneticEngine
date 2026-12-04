@@ -46,7 +46,6 @@ def s(x):
 
 
 class dVar(dNode):
-
     # Name needed for multiple variables
     def __init__(self, names: list[str]):
         self.names = names

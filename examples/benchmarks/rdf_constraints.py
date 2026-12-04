@@ -96,10 +96,7 @@ PAPER_BENCHMARKS = tuple(
         for population in (100, 200, 500)
         for effort in (5_000, 10_000, 20_000)
     ]
-    + [
-        PaperBenchmark(f"V2_Roulette_{rate:g}", 100, 20_000, "roulette", rate)
-        for rate in (0.2, 0.4, 0.6)
-    ]
+    + [PaperBenchmark(f"V2_Roulette_{rate:g}", 100, 20_000, "roulette", rate) for rate in (0.2, 0.4, 0.6)]
     + [
         PaperBenchmark(
             f"V2_Tournament_{rate:g}_{tournament:g}",

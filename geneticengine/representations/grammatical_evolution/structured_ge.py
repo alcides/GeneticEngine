@@ -1,22 +1,20 @@
 from __future__ import annotations
 
+import sys
 from copy import deepcopy
 from dataclasses import dataclass
-import sys
 
 from geneticengine.grammar.grammar import Grammar
+from geneticengine.grammar.utils import get_arguments, is_generic, strip_annotations
 from geneticengine.random.sources import RandomSource
 from geneticengine.representations.api import (
+    Representation,
     RepresentationWithCrossover,
     RepresentationWithMutation,
-    Representation,
 )
 from geneticengine.representations.tree.initializations import SynthesisDecider
 from geneticengine.representations.tree.treebased import random_node
 from geneticengine.solutions.tree import TreeNode
-from geneticengine.grammar.utils import get_arguments
-from geneticengine.grammar.utils import is_generic
-from geneticengine.grammar.utils import strip_annotations
 
 INFRASTRUCTURE_KEY = "$infrastructure"
 

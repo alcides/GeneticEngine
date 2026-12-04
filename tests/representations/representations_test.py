@@ -5,12 +5,15 @@ from dataclasses import dataclass
 from typing import Annotated, Union
 
 import pytest
+
 from geneticengine.algorithms.enumerative import EnumerativeSearch, combine_list_types
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.evaluation.budget import EvaluationBudget, TimeBudget
-
-from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.grammar.grammar import Grammar
+from geneticengine.grammar.grammar import Grammar, extract_grammar
+from geneticengine.grammar.metahandlers.floats import FloatRange
+from geneticengine.grammar.metahandlers.ints import IntRange
+from geneticengine.grammar.metahandlers.lists import ListSizeBetween
+from geneticengine.grammar.metahandlers.vars import VarRange
 from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.grammatical_evolution.dynamic_structured_ge import (
@@ -23,10 +26,6 @@ from geneticengine.representations.grammatical_evolution.structured_ge import (
 from geneticengine.representations.stackgggp import StackBasedGGGPRepresentation
 from geneticengine.representations.tree.initializations import MaxDepthDecider
 from geneticengine.representations.tree.treebased import TreeBasedRepresentation
-from geneticengine.grammar.metahandlers.floats import FloatRange
-from geneticengine.grammar.metahandlers.ints import IntRange
-from geneticengine.grammar.metahandlers.lists import ListSizeBetween
-from geneticengine.grammar.metahandlers.vars import VarRange
 
 
 class Root(ABC):

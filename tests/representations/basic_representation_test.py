@@ -1,12 +1,13 @@
 import copy
 from typing import Any
+
 from geneticengine.algorithms.hill_climbing import HC
 from geneticengine.algorithms.one_plus_one import OnePlusOne
 from geneticengine.algorithms.random_search import RandomSearch
 from geneticengine.evaluation.budget import EvaluationBudget
 from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.random.sources import RandomSource
-from geneticengine.representations.api import RepresentationWithMutation, Representation
+from geneticengine.representations.api import Representation, RepresentationWithMutation
 
 MAX_NUMBER = 200
 MAX_ELEMENTS = 10

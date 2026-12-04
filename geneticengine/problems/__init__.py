@@ -2,23 +2,23 @@ from __future__ import annotations
 
 import abc
 import sys
-from typing import Callable, Generic, NamedTuple, Optional
-from typing import TypeVar
+from typing import Callable, Generic, NamedTuple, Optional, TypeVar
+
 
 class InvalidFitnessException(Exception):
     pass
 
+
 class Fitness(NamedTuple):
     fitness_components: list[float]
-    valid : bool = True
+    valid: bool = True
 
     def __str__(self):
         if self.valid:
-            m = ",".join([  str(x) for x in self.fitness_components])
+            m = ",".join([str(x) for x in self.fitness_components])
             return f"[{m}]"
         else:
             return "<invalid_fitness>"
-
 
 
 P = TypeVar("P")
@@ -51,7 +51,7 @@ class Problem(abc.ABC, Generic[P]):
 
     def get_invalid_fitness(self) -> Fitness:
         """Returns an invalid fitness."""
-        return Fitness([ -(sys.maxsize -1) if m else sys.maxsize for m in self.minimize], valid=False)
+        return Fitness([-(sys.maxsize - 1) if m else sys.maxsize for m in self.minimize], valid=False)
 
     def number_of_objectives(self) -> int:
         return len(self.minimize)

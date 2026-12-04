@@ -1,22 +1,20 @@
-from abc import ABC
 import copy
+from abc import ABC
 from dataclasses import dataclass
 from typing import Annotated
 
+from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.evaluation.budget import TimeBudget
+from geneticengine.grammar.grammar import extract_grammar
+from geneticengine.grammar.metahandlers.lists import ListSizeBetween
 from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource, RandomSource
-
-from geneticengine.grammar.metahandlers.lists import ListSizeBetween
-from geneticengine.grammar.grammar import extract_grammar
 from geneticengine.representations.tree.initializations import MaxDepthDecider
 from geneticengine.representations.tree.treebased import (
     TreeBasedRepresentation,
     random_node,
 )
-from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.solutions.tree import TreeNode
-
 
 SIZE = 50
 

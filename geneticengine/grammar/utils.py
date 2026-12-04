@@ -2,10 +2,7 @@ from __future__ import annotations
 
 import inspect
 from abc import ABC
-from typing import Any, get_origin, Union
-from typing import get_type_hints
-from typing import Protocol
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, Protocol, Union, get_origin, get_type_hints
 
 from geneticengine.grammar.decorators import get_gengy
 

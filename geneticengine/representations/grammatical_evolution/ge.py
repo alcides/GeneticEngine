@@ -1,20 +1,19 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
 import sys
+from dataclasses import dataclass
 
 from geneticengine.grammar.grammar import Grammar
-from geneticengine.random.sources import RandomSource
-from geneticengine.random.sources import NativeRandomSource
+from geneticengine.random.sources import NativeRandomSource, RandomSource
 from geneticengine.representations.api import (
+    Representation,
     RepresentationWithCrossover,
     RepresentationWithMutation,
-    Representation,
 )
+from geneticengine.representations.linear_mutation import LinearGenomeMutation, PointMutation
 from geneticengine.representations.tree.initializations import SynthesisDecider
 from geneticengine.representations.tree.treebased import random_node
 from geneticengine.solutions.tree import TreeNode
-from geneticengine.representations.linear_mutation import LinearGenomeMutation, PointMutation
 
 
 @dataclass

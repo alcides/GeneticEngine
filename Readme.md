@@ -15,26 +15,30 @@ Documentation
 
 ```python
 class MyExpr(ABC):
-	"MyExpr is a non-terminal/abstract class."
-	def eval(self):
-		...
+    "MyExpr is a non-terminal/abstract class."
+
+    def eval(self): ...
+
 
 @dataclass
 class Plus(MyExpr):
-	"E -> E + E"
-	left: MyExpr
-	right: MyExpr
+    "E -> E + E"
 
-	def eval(self):
-		return self.left.eval() + self.right.eval()
+    left: MyExpr
+    right: MyExpr
+
+    def eval(self):
+        return self.left.eval() + self.right.eval()
+
 
 @dataclass
 class Literal(MyExpr):
-	"E -> <int>"
-	value: int
+    "E -> <int>"
 
-	def eval(self):
-		return self.value
+    value: int
+
+    def eval(self):
+        return self.value
 ```
 
 In this small example, we are defining the language that supports the plus operator and integer literals. GeneticEngine will be able to automatically generate all possible expressions, such as `Plus(left=Plus(left=Literal(12), right=Literal(12)), right=Literal(15))`, and guide the search towards your goal (e.g., `lambda x: abs(x-2022)`). For this very simple toy problem, it will find an expression that computes 2022, ideally as small as possible. And this is a very uninteresting example. But if you introduce variables into the mix, you have a very powerful symbolic regression toolkit for arbitrarily complex expressions.
@@ -43,7 +47,28 @@ In this small example, we are defining the language that supports the plus opera
 Contributing
 -------------
 
-After cloning the repo, please run `source setup_dev.sh` to install virtualenv, all dependencies and setup all pre-commit hooks.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then create the development environment:
+
+```bash
+uv sync --locked
+```
+
+Dependencies and tool versions are defined in `pyproject.toml` and `uv.lock`. Ruff handles linting, unused imports, import sorting and formatting; ty checks the `geneticengine` library.
+
+Black is no longer a development tool, but remains a transitive runtime dependency of egglog.
+
+```bash
+uv run ruff check . --fix
+uv run ruff format .
+uv run ty check
+uv run pytest --benchmark-skip
+```
+
+CI runs the same tools with `ruff check .` and `ruff format --check .` to verify committed files. Tests run on Python 3.11, 3.12 and 3.13. Module-boundary checks remain in the Architecture workflow.
+
+The ty baseline records existing diagnostics from the migration. New diagnostics fail the type check. Fix existing diagnostics and update the baseline with `uv run ty check --update-baseline`; review the baseline diff before committing it.
+
+If an existing checkout has the old Git hook installed, remove it once with `uvx pre-commit uninstall`. No Git hooks or setup script are required for the new workflow.
 
 Pull Requests are more than welcome!
 

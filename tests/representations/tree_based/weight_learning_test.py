@@ -1,43 +1,48 @@
 from __future__ import annotations
 
-from typing import Any
 from dataclasses import dataclass
+from typing import Any
 
-from geneticengine.grammar import extract_grammar
-from geneticengine.prelude import abstract
-from geneticengine.grammar.decorators import weight
-from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.algorithms.gp.gp import GeneticProgramming
-from geneticengine.algorithms.gp.operators.elitism import ElitismStep
-from geneticengine.algorithms.gp.operators.combinators import SequenceStep, ParallelStep
+from geneticengine.algorithms.gp.operators.combinators import ParallelStep, SequenceStep
 from geneticengine.algorithms.gp.operators.crossover import GenericCrossoverStep
+from geneticengine.algorithms.gp.operators.elitism import ElitismStep
 from geneticengine.algorithms.gp.operators.mutation import GenericMutationStep
 from geneticengine.algorithms.gp.operators.novelty import NoveltyStep
 from geneticengine.algorithms.gp.operators.selection import TournamentSelection
+from geneticengine.algorithms.gp.operators.weight_learning import ConditionalWeightLearningStep, WeightLearningStep
+from geneticengine.evaluation.budget import EvaluationBudget, TimeBudget
+from geneticengine.grammar import extract_grammar
+from geneticengine.grammar.decorators import weight
+from geneticengine.prelude import abstract
+from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource
-from geneticengine.representations.tree.treebased import TreeBasedRepresentation
-from geneticengine.evaluation.budget import TimeBudget, EvaluationBudget
-from geneticengine.algorithms.gp.operators.weight_learning import WeightLearningStep, ConditionalWeightLearningStep
 from geneticengine.representations.tree.initializations import MaxDepthDecider
+from geneticengine.representations.tree.treebased import TreeBasedRepresentation
+
 
 @abstract
 class Node:
     pass
+
 
 @weight(1.0)
 @dataclass
 class Good(Node):
     child: Node
 
+
 @weight(1.0)
 @dataclass
 class Bad(Node):
     child: Node
 
+
 @weight(1.0)
 @dataclass
 class Leaf(Node):
     pass
+
 
 def fitness_function(n: Node) -> float:
     good_count = 0
@@ -57,14 +62,18 @@ def fitness_function(n: Node) -> float:
                     q.append(field)
     return float(good_count - bad_count)
 
+
 def low_fitness_function(n: Node) -> float:
     return 0.1
+
 
 class TestWeightLearning:
     def test_weight_learning_adapts_grammar(self):
         grammar = extract_grammar([Good, Bad, Leaf], Node)
         problem = SingleObjectiveProblem(fitness_function=fitness_function, minimize=False)
-        representation = TreeBasedRepresentation(grammar, decider=MaxDepthDecider(NativeRandomSource(0), grammar, max_depth=5))
+        representation = TreeBasedRepresentation(
+            grammar, decider=MaxDepthDecider(NativeRandomSource(0), grammar, max_depth=5)
+        )
 
         gp_params = {
             "population_size": 10,
@@ -124,10 +133,12 @@ class TestWeightLearning:
         grammar = extract_grammar([Good, Bad, Leaf], Node)
         # Use the fitness function that always returns a low score
         problem = SingleObjectiveProblem(
-            fitness_function=low_fitness_function, minimize=False,
+            fitness_function=low_fitness_function,
+            minimize=False,
         )
         representation = TreeBasedRepresentation(
-            grammar, decider=MaxDepthDecider(NativeRandomSource(0), grammar, max_depth=5),
+            grammar,
+            decider=MaxDepthDecider(NativeRandomSource(0), grammar, max_depth=5),
         )
 
         gp_step = ConditionalWeightLearningStep(fitness_threshold=0.5)
@@ -142,18 +153,12 @@ class TestWeightLearning:
         )
 
         all_initial_weights = grammar.get_weights()
-        initial_weights = {
-            prod_class: all_initial_weights[prod_class]
-            for prod_class in grammar.alternatives[Node]
-        }
+        initial_weights = {prod_class: all_initial_weights[prod_class] for prod_class in grammar.alternatives[Node]}
 
         alg.search()
 
         all_final_weights = grammar.get_weights()
-        final_weights = {
-            prod_class: all_final_weights[prod_class]
-            for prod_class in grammar.alternatives[Node]
-        }
+        final_weights = {prod_class: all_final_weights[prod_class] for prod_class in grammar.alternatives[Node]}
 
         # Assert that the weights have not changed
         assert final_weights == initial_weights
@@ -164,7 +169,8 @@ class TestWeightLearning:
         # Use the original fitness function that can exceed the threshold
         problem = SingleObjectiveProblem(fitness_function=fitness_function, minimize=False)
         representation = TreeBasedRepresentation(
-            grammar, decider=MaxDepthDecider(NativeRandomSource(0), grammar, max_depth=5),
+            grammar,
+            decider=MaxDepthDecider(NativeRandomSource(0), grammar, max_depth=5),
         )
 
         gp_step = ConditionalWeightLearningStep(fitness_threshold=0.5)
@@ -179,18 +185,12 @@ class TestWeightLearning:
         )
 
         all_initial_weights = grammar.get_weights()
-        initial_weights = {
-            prod_class: all_initial_weights[prod_class]
-            for prod_class in grammar.alternatives[Node]
-        }
+        initial_weights = {prod_class: all_initial_weights[prod_class] for prod_class in grammar.alternatives[Node]}
 
         alg.search()
 
         all_final_weights = grammar.get_weights()
-        final_weights = {
-            prod_class: all_final_weights[prod_class]
-            for prod_class in grammar.alternatives[Node]
-        }
+        final_weights = {prod_class: all_final_weights[prod_class] for prod_class in grammar.alternatives[Node]}
 
         # Assert that the weights have changed
         assert final_weights != initial_weights

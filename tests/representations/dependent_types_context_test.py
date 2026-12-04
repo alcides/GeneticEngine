@@ -1,19 +1,17 @@
+import string
 from abc import ABC
 from dataclasses import dataclass
-import string
 from typing import Annotated, Any, Callable, TypeVar
-
 
 from geneticengine.grammar.grammar import Grammar, extract_grammar
 from geneticengine.grammar.metahandlers.base import MetaHandlerGenerator
 from geneticengine.grammar.metahandlers.dependent import Dependent
+from geneticengine.grammar.metahandlers.ints import IntRange
 from geneticengine.grammar.metahandlers.vars import VarRange
 from geneticengine.random.sources import NativeRandomSource, RandomSource
 from geneticengine.representations.tree.initializations import MaxDepthDecider
 from geneticengine.representations.tree.treebased import TreeBasedRepresentation
-from geneticengine.grammar.metahandlers.ints import IntRange
 from geneticengine.solutions.tree import GengyList
-
 
 T = TypeVar("T")
 
@@ -26,7 +24,7 @@ class IdMH(MetaHandlerGenerator):
         base_type: type,
         rec: Callable[[type[T]], T],
         dependent_values: dict[str, Any],
-        parent_values: list[dict[str,Any]],
+        parent_values: list[dict[str, Any]],
     ):
         return rec(base_type)
 
@@ -42,7 +40,7 @@ class AnyContext(MetaHandlerGenerator):
         base_type: type,
         rec: Callable[[type[T]], T],
         dependent_values: dict[str, Any],
-        parent_values: list[dict[str,Any]],
+        parent_values: list[dict[str, Any]],
     ):
         # Always creates an empty list.
         # Genetic Engine requires a specific wrapper (GengyList) with meta-information
@@ -66,7 +64,7 @@ class ContextMH(MetaHandlerGenerator):
         base_type: type,
         rec,  # : Callable[[type[T]], T] TODO: add kwargs
         dependent_values: dict[str, Any],
-        parent_values: list[dict[str,Any]],
+        parent_values: list[dict[str, Any]],
     ):
         v = rec(base_type, initial_values={"ctx": self.ctx})
         return v

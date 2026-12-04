@@ -1,29 +1,22 @@
 from __future__ import annotations
 
-from typing import Any, Optional, overload
-from typing import Callable
-from typing import TypeVar
+from typing import Any, Callable, Optional, TypeVar, overload
 
 from geneticengine.algorithms.gp.gp import GeneticProgramming
-from geneticengine.algorithms.gp.operators.combinators import ExclusiveParallelStep
-from geneticengine.algorithms.gp.operators.combinators import ParallelStep
-from geneticengine.algorithms.gp.operators.combinators import SequenceStep
+from geneticengine.algorithms.gp.operators.combinators import ExclusiveParallelStep, ParallelStep, SequenceStep
 from geneticengine.algorithms.gp.operators.crossover import GenericCrossoverStep
 from geneticengine.algorithms.gp.operators.elitism import ElitismStep
 from geneticengine.algorithms.gp.operators.mutation import GenericMutationStep
 from geneticengine.algorithms.gp.operators.novelty import NoveltyStep
-from geneticengine.algorithms.gp.operators.selection import LexicaseSelection
-from geneticengine.algorithms.gp.operators.selection import TournamentSelection
+from geneticengine.algorithms.gp.operators.selection import LexicaseSelection, TournamentSelection
 from geneticengine.algorithms.gp.structure import GeneticStep
 from geneticengine.evaluation.budget import EvaluationBudget, TimeBudget
 from geneticengine.evaluation.parallel import ParallelEvaluator
 from geneticengine.evaluation.recorder import CSVSearchRecorder, SearchRecorder
+from geneticengine.evaluation.sequential import SequentialEvaluator
 from geneticengine.evaluation.tracker import ProgressTracker
 from geneticengine.grammar.grammar import Grammar
-from geneticengine.evaluation.sequential import SequentialEvaluator
-from geneticengine.problems import MultiObjectiveProblem
-from geneticengine.problems import Problem
-from geneticengine.problems import SingleObjectiveProblem
+from geneticengine.problems import MultiObjectiveProblem, Problem, SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.grammatical_evolution.dynamic_structured_ge import (
     DynamicStructuredGrammaticalEvolutionRepresentation,

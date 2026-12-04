@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from typing import Annotated, Any, Callable, Generator
 
-
 from geneticengine.grammar.grammar import Grammar
 from geneticengine.grammar.metahandlers.base import MetaHandlerGenerator
 from geneticengine.random.sources import RandomSource
@@ -38,7 +37,7 @@ class Dependent(MetaHandlerGenerator):
     ):
         values = [dependent_values[name][1] for name in self.get_dependencies()]
         t: Any = self.callable(*values)
-        v = rec(Annotated[base_type, t],dependent_values)
+        v = rec(Annotated[base_type, t], dependent_values)
         return v
 
     def __hash__(self):

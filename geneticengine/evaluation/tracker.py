@@ -1,12 +1,11 @@
 from abc import ABC
 from time import monotonic_ns
 from typing import Iterable
+
 from geneticengine.evaluation import Evaluator
 from geneticengine.evaluation.recorder import SearchRecorder
 from geneticengine.evaluation.sequential import SequentialEvaluator
 from geneticengine.problems import MultiObjectiveProblem, Problem, SingleObjectiveProblem
-
-
 from geneticengine.solutions import Individual
 
 
@@ -36,7 +35,6 @@ class PriorityQueue(IndividualMemory):
 
 
 class ParetoFront(IndividualMemory):
-
     front: list[Individual]
 
     def __init__(self, problem: Problem):

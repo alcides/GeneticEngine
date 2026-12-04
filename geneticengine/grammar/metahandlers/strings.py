@@ -1,12 +1,13 @@
 from __future__ import annotations
+
 import copy
 import itertools
 import string
 from typing import Any, Callable, Generator, TypeVar
 
 from geneticengine.grammar.grammar import Grammar
-from geneticengine.random.sources import RandomSource
 from geneticengine.grammar.metahandlers.base import MetaHandlerGenerator
+from geneticengine.random.sources import RandomSource
 
 T = TypeVar("T")
 
@@ -126,9 +127,9 @@ class WeightedStringHandler(MetaHandlerGenerator):
         self.probability_matrix = matrix
         self.alphabet = alphabet
 
-        assert (
-            len(self.alphabet) == self.probability_matrix.shape[1]
-        ), "Cols in probability matrix must have the same size as the alphabet provided"
+        assert len(self.alphabet) == self.probability_matrix.shape[1], (
+            "Cols in probability matrix must have the same size as the alphabet provided"
+        )
 
     def validate(self, v) -> bool:
         return len(v) == self.probability_matrix.shape[0] and all(x in self.alphabet for x in v)

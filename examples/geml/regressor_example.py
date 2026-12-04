@@ -1,5 +1,6 @@
 import pandas as pd
 from sklearn.metrics import r2_score
+
 from geml.regressors import (
     GeneticProgrammingRegressor,
     HillClimbingRegressor,
@@ -7,7 +8,6 @@ from geml.regressors import (
     RandomSearchRegressor,
 )
 from geml.regressors import model as extract_model
-
 
 DATASET_NAME = "Vladislavleva4"
 DATA_FILE_TRAIN = f"examples/data/{DATASET_NAME}/Train.txt"

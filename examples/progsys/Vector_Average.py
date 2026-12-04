@@ -2,31 +2,26 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from examples.progsys.utils import get_data
-from examples.progsys.utils import import_embedded
-
 import geml.grammars.coding.lists as lists
 import geml.grammars.coding.numbers as numbers
+from examples.progsys.utils import get_data, import_embedded
+from geml.grammars.coding.classes import Number, Statement, XAssign
+from geml.grammars.coding.conditions import (
+    Equals,
+    GreaterOrEqualThan,
+    GreaterThan,
+    Is,
+    IsNot,
+    LessOrEqualThan,
+    LessThan,
+    NotEquals,
+)
+from geml.grammars.coding.control_flow import IfThen, IfThenElse
+from geml.grammars.coding.logical_ops import And, Or
 from geml.simplegp import SimpleGP
 from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.problems import SingleObjectiveProblem
-from geml.grammars.coding.classes import Number
-from geml.grammars.coding.classes import Statement
-from geml.grammars.coding.classes import XAssign
-from geml.grammars.coding.conditions import Equals
-from geml.grammars.coding.conditions import GreaterOrEqualThan
-from geml.grammars.coding.conditions import GreaterThan
-from geml.grammars.coding.conditions import Is
-from geml.grammars.coding.conditions import IsNot
-from geml.grammars.coding.conditions import LessOrEqualThan
-from geml.grammars.coding.conditions import LessThan
-from geml.grammars.coding.conditions import NotEquals
-from geml.grammars.coding.control_flow import IfThen
-from geml.grammars.coding.control_flow import IfThenElse
-from geml.grammars.coding.logical_ops import And
-from geml.grammars.coding.logical_ops import Or
 from geneticengine.grammar.metahandlers.vars import VarRange
-
+from geneticengine.problems import SingleObjectiveProblem
 
 # ===================================
 # This is a simple example on how to use GeneticEngine to solve a GP problem.

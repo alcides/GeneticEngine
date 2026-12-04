@@ -1,20 +1,12 @@
 from __future__ import annotations
 
-
-from examples.benchmarks.benchmark import Benchmark, example_run
-from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.grammar.grammar import Grammar
-from geneticengine.problems import Problem
-from geneticengine.problems import SingleObjectiveProblem
-
-
 from dataclasses import dataclass
 
-from geml.grammars.coding.classes import Expr
-from geml.grammars.coding.classes import XAssign
-from geml.grammars.coding.control_flow import Code
-from geml.grammars.coding.control_flow import ForLoop
-
+from examples.benchmarks.benchmark import Benchmark, example_run
+from geml.grammars.coding.classes import Expr, XAssign
+from geml.grammars.coding.control_flow import Code, ForLoop
+from geneticengine.grammar.grammar import Grammar, extract_grammar
+from geneticengine.problems import Problem, SingleObjectiveProblem
 
 # ===================================
 # This is a simple example on how to use GeneticEngine to solve a GP problem.

@@ -1,6 +1,8 @@
 from abc import ABC
-import pandas as pd
 from dataclasses import dataclass
+
+import pandas as pd
+
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.evaluation.budget import EvaluationBudget
 from geneticengine.evaluation.recorder import CSVSearchRecorder

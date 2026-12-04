@@ -1,5 +1,6 @@
 from functools import reduce
 from typing import Iterable, Iterator, Optional, TypeVar
+
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.algorithms.gp.operators.combinators import IdentityStep, ParallelStep, SequenceStep
 from geneticengine.algorithms.gp.operators.crossover import GenericCrossoverStep
@@ -14,7 +15,7 @@ from geneticengine.evaluation.tracker import ProgressTracker
 from geneticengine.problems import Fitness, Problem
 from geneticengine.random.sources import RandomSource
 from geneticengine.representations.api import Representation
-from geneticengine.solutions.individual import PhenotypicIndividual, Individual
+from geneticengine.solutions.individual import Individual, PhenotypicIndividual
 
 
 def generate_random_population_size(random: RandomSource) -> int:
@@ -59,7 +60,6 @@ class ParameterlessPopulationInitializer(PopulationInitializer):
 
 
 class AjustPopulationSizeStep(IdentityStep):
-
     last_best: Fitness
 
     def __init__(self, pgp):
@@ -142,6 +142,8 @@ class FeedbackParallelStep(ParallelStep):
 
 
 T = TypeVar("T", bound=Individual)
+
+
 def best_of_population(population: Iterable[T], problem: Problem) -> T:
     return reduce(
         lambda x, s: x if problem.is_better(x.get_fitness(problem), s.get_fitness(problem)) else s,
@@ -150,7 +152,6 @@ def best_of_population(population: Iterable[T], problem: Problem) -> T:
 
 
 class GenericAdaptiveMutationStep(GenericMutationStep):
-
     last_fitness: Fitness
 
     def __init__(self, probability: float = 1):
@@ -180,7 +181,6 @@ class GenericAdaptiveMutationStep(GenericMutationStep):
 
 
 class GenericAdaptiveCrossoverStep(GenericCrossoverStep):
-
     last_fitness: Fitness
 
     def __init__(self, probability: float = 1):
@@ -197,7 +197,7 @@ class GenericAdaptiveCrossoverStep(GenericCrossoverStep):
         target_size: int,
         generation: int,
     ) -> None:
-        npop : Iterable[PhenotypicIndividual] = evaluator.evaluate(problem, [i for i in population])
+        npop: Iterable[PhenotypicIndividual] = evaluator.evaluate(problem, [i for i in population])
         best = best_of_population(npop, problem)
         best_fitness = best.get_fitness(problem)
         if self.first:

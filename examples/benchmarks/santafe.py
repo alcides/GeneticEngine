@@ -1,19 +1,14 @@
 from __future__ import annotations
 
-
 from abc import ABC
 from dataclasses import dataclass
 from enum import Enum
 from typing import Annotated
 
-
 from examples.benchmarks.benchmark import Benchmark, example_run
-from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.grammar.grammar import Grammar
+from geneticengine.grammar.grammar import Grammar, extract_grammar
 from geneticengine.grammar.metahandlers.lists import ListSizeBetween
-from geneticengine.problems import Problem
-from geneticengine.problems import SingleObjectiveProblem
-
+from geneticengine.problems import Problem, SingleObjectiveProblem
 
 map = """.###............................
 ...#............................

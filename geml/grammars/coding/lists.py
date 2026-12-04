@@ -1,13 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Annotated
-from typing import Any
-from typing import Callable
+from typing import Annotated, Any, Callable
 
+from geml.grammars.coding.classes import Number, NumberList
 from geneticengine.exceptions import GeneticEngineError
-from geml.grammars.coding.classes import Number
-from geml.grammars.coding.classes import NumberList
 from geneticengine.grammar.metahandlers.lists import ListSizeBetween
 from geneticengine.grammar.metahandlers.vars import VarRange
 
@@ -63,9 +60,12 @@ class Combine(NumberList):
         return self.list1.evaluate(**kwargs) + self.list2.evaluate(**kwargs)
 
     def evaluate_lines(self, **kwargs) -> Callable[[Any], list[float]]:
-        return lambda line: self.list1.evaluate_lines(**kwargs)(line) + self.list2.evaluate_lines(
-            **kwargs,
-        )(line)
+        return lambda line: (
+            self.list1.evaluate_lines(**kwargs)(line)
+            + self.list2.evaluate_lines(
+                **kwargs,
+            )(line)
+        )
 
     def __str__(self) -> str:
         return f"({self.list1} + {self.list2})"

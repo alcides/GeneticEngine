@@ -11,7 +11,6 @@ from geneticengine.grammar.grammar import extract_grammar
 from geneticengine.grammar.metahandlers.ints import IntRange
 from geneticengine.grammar.metahandlers.vars import VarRange
 
-
 # ===================================
 # This is a simple example on how to use GeneticEngine to solve a GP problem.
 # We define the tree structure of the representation and then we define the fitness function for our problem

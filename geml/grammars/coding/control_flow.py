@@ -2,12 +2,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from textwrap import indent
-from typing import Annotated
-from typing import Any
-from typing import Callable
+from typing import Annotated, Any, Callable
 
-from geml.grammars.coding.classes import Condition
-from geml.grammars.coding.classes import Statement
+from geml.grammars.coding.classes import Condition, Statement
 from geneticengine.grammar.metahandlers.ints import IntRange
 from geneticengine.grammar.metahandlers.lists import ListSizeBetween
 
