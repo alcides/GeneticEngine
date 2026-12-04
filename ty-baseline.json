@@ -1,0 +1,359 @@
+{
+  "version": 0,
+  "files": {
+    "geneticengine/algorithms/enumerative.py": [
+      {
+        "rule": "not-callable",
+        "startColumn": 23,
+        "endColumn": 13,
+        "lineCount": 6
+      }
+    ],
+    "geneticengine/algorithms/gp/adaptive.py": [
+      {
+        "rule": "invalid-assignment",
+        "startColumn": 16,
+        "endColumn": 31,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-parameter-default",
+        "startColumn": 8,
+        "endColumn": 35,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/algorithms/gp/cooperativegp.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 36,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "unbound-type-variable",
+        "startColumn": 16,
+        "endColumn": 17,
+        "lineCount": 1
+      },
+      {
+        "rule": "unbound-type-variable",
+        "startColumn": 16,
+        "endColumn": 17,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-subscriptable",
+        "startColumn": 28,
+        "endColumn": 35,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-subscriptable",
+        "startColumn": 28,
+        "endColumn": 35,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/algorithms/gp/gp.py": [
+      {
+        "rule": "invalid-parameter-default",
+        "startColumn": 8,
+        "endColumn": 35,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-parameter-default",
+        "startColumn": 8,
+        "endColumn": 60,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/algorithms/gp/operators/selection.py": [
+      {
+        "rule": "unsupported-operator",
+        "startColumn": 11,
+        "endColumn": 20,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-explicit-return",
+        "startColumn": 15,
+        "endColumn": 20,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/algorithms/gp/parameterless.py": [
+      {
+        "rule": "invalid-parameter-default",
+        "startColumn": 8,
+        "endColumn": 35,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-parameter-default",
+        "startColumn": 8,
+        "endColumn": 35,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/algorithms/heuristics.py": [
+      {
+        "rule": "invalid-parameter-default",
+        "startColumn": 8,
+        "endColumn": 35,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/algorithms/hill_climbing.py": [
+      {
+        "rule": "invalid-parameter-default",
+        "startColumn": 8,
+        "endColumn": 35,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/evaluation/recorder.py": [
+      {
+        "rule": "invalid-assignment",
+        "startColumn": 16,
+        "endColumn": 105,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-assignment",
+        "startColumn": 16,
+        "endColumn": 54,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/evaluation/tracker.py": [
+      {
+        "rule": "invalid-implicit-return-in-function-with-stub-body",
+        "startColumn": 41,
+        "endColumn": 45,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-implicit-return-in-function-with-stub-body",
+        "startColumn": 25,
+        "endColumn": 41,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-parameter-default",
+        "startColumn": 41,
+        "endColumn": 68,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-parameter-default",
+        "startColumn": 70,
+        "endColumn": 108,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/grammar/metahandlers/dependent.py": [
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-type-form",
+        "startColumn": 26,
+        "endColumn": 35,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-type-form",
+        "startColumn": 26,
+        "endColumn": 35,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/grammar/metahandlers/floats.py": [
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/grammar/metahandlers/ints.py": [
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/grammar/metahandlers/lists.py": [
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 21,
+        "endColumn": 31,
+        "lineCount": 1
+      },
+      {
+        "rule": "unused-type-ignore-comment",
+        "startColumn": 93,
+        "endColumn": 106,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/grammar/metahandlers/parent.py": [
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-type-form",
+        "startColumn": 26,
+        "endColumn": 35,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-type-form",
+        "startColumn": 26,
+        "endColumn": 35,
+        "lineCount": 1
+      },
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-type-form",
+        "startColumn": 26,
+        "endColumn": 35,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-type-form",
+        "startColumn": 26,
+        "endColumn": 35,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/grammar/metahandlers/smt/__init__.py": [
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/grammar/metahandlers/smt/lang.py": [
+      {
+        "rule": "missing-argument",
+        "startColumn": 16,
+        "endColumn": 32,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/grammar/metahandlers/strings.py": [
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 23,
+        "endColumn": 35,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/grammar/metahandlers/vars.py": [
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 33,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/problems/__init__.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 43,
+        "endColumn": 47,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/representations/grammatical_evolution/ge.py": [
+      {
+        "rule": "unsupported-operator",
+        "startColumn": 38,
+        "endColumn": 55,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/representations/tree/initializations.py": [
+      {
+        "rule": "invalid-assignment",
+        "startColumn": 8,
+        "endColumn": 27,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-assignment",
+        "startColumn": 26,
+        "endColumn": 48,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/representations/tree/operators.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 72,
+        "endColumn": 81,
+        "lineCount": 1
+      }
+    ],
+    "geneticengine/representations/tree/treebased.py": [
+      {
+        "rule": "not-subscriptable",
+        "startColumn": 39,
+        "endColumn": 57,
+        "lineCount": 1
+      }
+    ]
+  }
+}

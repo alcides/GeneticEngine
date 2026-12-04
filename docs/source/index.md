@@ -6,23 +6,24 @@ In GeneticEngine, the user specifies the intended shape of their program using t
 
 ```python
 class MyExpr(ABC):
-	def eval(self):
-		...
+    def eval(self): ...
+
 
 @dataclass
 class Plus(MyExpr):
-	left: MyExpr
-	right: MyExpr
+    left: MyExpr
+    right: MyExpr
 
-	def eval(self):
-		return self.left.eval() + self.right.eval()
+    def eval(self):
+        return self.left.eval() + self.right.eval()
+
 
 @dataclass
 class Literal(MyExpr):
-	value: int
+    value: int
 
-	def eval(self):
-		return self.value
+    def eval(self):
+        return self.value
 ```
 
 In this example, we are defining the language that supports the plus operator and integer literals. GeneticEngine will be able to automatically generate all possible expressions, such as `Plus(left=Plus(left=Literal(12), right=Literal(12)), right=Literal(15))`. You can override `__str__` to have a more readable version of the tree.
@@ -79,22 +80,16 @@ synthetic_problems
 
 
 
-## Running examples with uv and Codon (optional)
+## Running examples with uv
 
-- Install uv (`https://docs.astral.sh/uv/getting-started/installation/`). The script will automatically use uv to run Python and resolve dependencies from the project.
-- Run all examples normally:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run the examples against the project's lockfile:
 
 ```bash
+uv sync --locked --no-dev
 ./run_examples.sh
 ```
 
-- To enable Codon, install Codon (`https://exaloop.io/docs/codon/latest/guide/installation`) and run:
-
-```bash
-CODON=1 ./run_examples.sh
-```
-
-When `CODON=1`, the script will try to run each example with `codon run -release` when feasible and automatically fall back to `uv run python` for examples that require third-party packages unsupported by Codon.
+For linting, formatting, type checking and tests, install the development environment with `uv sync --locked` and use the commands in the repository's contributing guide.
 
 
 ## Indices and tables

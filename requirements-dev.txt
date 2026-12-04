@@ -1,9 +1,0 @@
-black
-docformatter
-mypy==2.4.1
-pre-commit
-pycln
-pytest
-pytest-codspeed
-pytest-cov
-ruff

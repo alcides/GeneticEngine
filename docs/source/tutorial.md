@@ -26,10 +26,10 @@ At the root of our expression, we are looking for an element (because we are doi
 
 ## Step 0. Installation
 
-You can install the dependencies from the requirements.txt file.
+From a repository checkout, install the locked dependencies with uv.
 
 ```
-python -m pip install -r requirements.txt
+uv sync --locked
 ```
 
 The following snippets are taken from `examples/vectorialgp_example.py`, where the full running code, with imports, is available.
@@ -42,12 +42,13 @@ They must inherit from Abstract Base Class (ABC), which make these classes as ab
 ```python
 from abc import ABC
 
+
 class Scalar(ABC):
     pass
 
+
 class Vectorial(ABC):
     pass
-
 ```
 
 Then, we create some terminals:
@@ -67,7 +68,6 @@ class ScalarVar(Scalar):
 @dataclass
 class VectorialVar(Vectorial):
     index: Annotated[int, IntRange(2, 3)]
-
 ```
 
 The Value class corresponds to a literal scalar, like 3.4 or 3.2. ScalarVar corresponds to the features that are scalar values, which we know from the dataset that are columns at indices 0 and 1. Columns at indices 2 and 3 are vectorial, so we create another tree node that extends the Vectorial class.
@@ -146,7 +146,8 @@ alg = SimpleGP(
     minimize=True,
     representation="treebased",
     population_size=10,
-    max_evaluations=50)
+    max_evaluations=50,
+)
 (b, bf) = alg.search()
 print(bf, b)
 ```
@@ -170,7 +171,8 @@ Writing a proper fitness functions is often a challenge in GP. Because we have a
 
 ```python
 def compile(p, line):
-    pass # Not implemented yet
+    pass  # Not implemented yet
+
 
 def fitness_function(n: Scalar):
     regressor = lambda l: compile(n, l)
@@ -215,7 +217,8 @@ alg = SimpleGP(
     representation="treebased",
     seed=0,
     population_size=200,
-    max_evaluations=10000)
+    max_evaluations=10000,
+)
 (b, bf) = alg.search()
 print(bf, b)
 ```

@@ -27,17 +27,19 @@ Genetic Engine supports Probabilistic grammars by assigning weights to classes. 
 class Root(ABC):
     pass
 
+
 @weight(0.1)
 class OptionA(R):
-    " This option will be selected with 10% of probability "
+    "This option will be selected with 10% of probability"
+
     pass
 
 
 @weight(0.9)
 class OptionB(R):
-    " This option will be selected with 90% of probability "
-    pass
+    "This option will be selected with 90% of probability"
 
+    pass
 ```
 
 Alternatively, the user can also programmatically define the weigth of a given production, using `prod.__dict__["__gengy__"]["weight"]` (as is done in the [classification_probabilisticGE](../../examples/classification_probabilisticGE.py)).
