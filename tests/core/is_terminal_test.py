@@ -5,9 +5,9 @@ from dataclasses import dataclass
 from typing import Annotated
 
 from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.solutions.tree import GengyList
-from geneticengine.grammar.utils import is_terminal
 from geneticengine.grammar.metahandlers.lists import ListSizeBetween
+from geneticengine.grammar.utils import is_terminal
+from geneticengine.solutions.tree import GengyList
 
 
 class Root(ABC):

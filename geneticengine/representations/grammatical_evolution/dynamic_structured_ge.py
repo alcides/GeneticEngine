@@ -1,22 +1,21 @@
 from __future__ import annotations
 
+import sys
 from copy import deepcopy
 from dataclasses import dataclass
-import sys
 from typing import TypeVar
-from geneticengine.exceptions import GeneticEngineError
 
+from geneticengine.exceptions import GeneticEngineError
 from geneticengine.grammar.grammar import Grammar
 from geneticengine.random.sources import RandomSource
 from geneticengine.representations.api import (
+    Representation,
     RepresentationWithCrossover,
     RepresentationWithMutation,
-    Representation,
 )
 from geneticengine.representations.tree.initializations import SynthesisDecider
 from geneticengine.representations.tree.treebased import random_tree
 from geneticengine.solutions.tree import LocalSynthesisContext, TreeNode
-
 
 T = TypeVar("T")
 

@@ -10,7 +10,6 @@ from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.tree.initializations import MaxDepthDecider
 from geneticengine.representations.tree.treebased import random_node
 
-
 GRAMMAR = """
 # The first rule is the start symbol.
 <expr> ::= <expr> " + " <expr> | <value>  # recursive alternative

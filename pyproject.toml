@@ -27,8 +27,6 @@ dependencies = [
     'pandas==3.1.0',
     'pathos==0.3.5',
     'polyleven==0.12.0',
-    'pytest==9.2.0',
-    'pytest-benchmark==5.3.0',
     'scikit-learn==1.9.1',
     'seaborn==0.13.2',
     'sympy==1.14.0',
@@ -45,17 +43,6 @@ documentation = "https://github.com/alcides/GeneticEngine/"
 text = "https://opensource.org/licenses/MIT"
 
 [project.optional-dependencies]
-dev = [
-    "black",
-    "docformatter",
-    "mypy==2.4.1",
-    "pre-commit",
-    "pycln",
-    "pytest",
-    "pytest-codspeed",
-    "pytest-cov",
-    "ruff"
-]
 sgd = [
     "equinox",
     "jax",
@@ -76,71 +63,35 @@ where = ["."]
 [tool.setuptools.package-data]
 'examples' = ['*.csv']
 
-[tool.docformatter]
-syntax = 'google'
-black = true
-recursive = true
-docstring-length = [60, 100]
-blank = false
-pre-summary-newline = true
-close-quotes-on-newline = true
-wrap-one-line = true
-
-[tool.black]
-line-length = 120
-
-
-[tool.pycln]
-all = true
-
 [tool.ruff]
 line-length = 120
-
-# Exclude a variety of commonly ignored directories.
-exclude = [
-    ".bzr",
-    ".direnv",
-    ".eggs",
-    ".git",
-    ".hg",
-    ".mypy_cache",
-    ".nox",
-    ".pants.d",
-    ".ruff_cache",
-    ".svn",
-    ".tox",
-    ".venv",
-    "__pypackages__",
-    "_build",
-    "buck-out",
-    "build",
-    "dist",
-    "node_modules",
-    "venv",
-]
-
-# Assume Python 3.10.
-target-version = "py310"
+target-version = "py311"
+extend-exclude = ["docs/_build"]
 
 [tool.ruff.lint]
 # Allow unused variables when underscore-prefixed.
 dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 
 
-# Enable Pyflakes `E` and `F` codes by default.
-select = ["E", "F"]
+# Ruff also owns import sorting and unused-import removal.
+select = ["E", "F", "I"]
 ignore = ["E741", "E501"]
 
-per-file-ignores = {}
+[tool.ty]
+baseline = "ty-baseline.json"
 
+[tool.ty.src]
+# Preserve the library scope previously checked by CI.
+include = ["geneticengine"]
 
-[tool.ruff.lint.flake8-import-conventions.aliases]
-altair = "alt"
-"matplotlib.pyplot" = "plt"
-numpy = "np"
-pandas = "pd"
-seaborn = "sns"
+[tool.ty.terminal]
+error-on-warning = true
 
-[tool.ruff.lint.mccabe]
-# Unlike Flake8, default to a complexity level of 10.
-max-complexity = 10
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-benchmark==5.3.0",
+    "pytest-cov>=6.2.1",
+    "ruff>=0.17.6",
+    "ty>=1.1.0",
+]

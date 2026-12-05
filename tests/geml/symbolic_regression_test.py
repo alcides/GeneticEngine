@@ -1,21 +1,21 @@
 import numpy as np
 from sklearn.metrics import r2_score
-from geml.grammars.symbolic_regression import (
-    Pi,
-    Two,
-    components,
-    Zero,
-    Minus,
-    Plus,
-    Mult,
-    One,
-    Expression,
-    Pow,
-    make_var,
-)
 from sympy.parsing.sympy_parser import parse_expr
 from sympy.simplify import simplify
 
+from geml.grammars.symbolic_regression import (
+    Expression,
+    Minus,
+    Mult,
+    One,
+    Pi,
+    Plus,
+    Pow,
+    Two,
+    Zero,
+    components,
+    make_var,
+)
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.evaluation.budget import EvaluationBudget
 from geneticengine.grammar.grammar import Grammar, extract_grammar

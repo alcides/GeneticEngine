@@ -198,7 +198,11 @@ def timetable_fitness(timetable: Timetable) -> float:
         nurse = NURSES[assignment.nurse]
         if (assignment.day, assignment.shift) not in nurse.shifts:
             penalty += 5
-        if not patient_assignment.admission_day <= assignment.day < patient_assignment.admission_day + patient.length_of_stay:
+        if (
+            not patient_assignment.admission_day
+            <= assignment.day
+            < patient_assignment.admission_day + patient.length_of_stay
+        ):
             penalty += 5
         if nurse.skill_level < patient.required_skill:
             penalty += 5

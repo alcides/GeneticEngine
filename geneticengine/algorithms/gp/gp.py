@@ -2,13 +2,6 @@ from __future__ import annotations
 
 import logging
 
-from geneticengine.algorithms.gp.population import Population
-from geneticengine.algorithms.heuristics import HeuristicSearch
-from geneticengine.evaluation.budget import SearchBudget
-from geneticengine.evaluation.tracker import (
-    ProgressTracker,
-)
-from geneticengine.solutions.individual import Individual
 from geneticengine.algorithms.gp.operators.combinators import ParallelStep, SequenceStep
 from geneticengine.algorithms.gp.operators.crossover import GenericCrossoverStep
 from geneticengine.algorithms.gp.operators.elitism import ElitismStep
@@ -18,12 +11,17 @@ from geneticengine.algorithms.gp.operators.initializers import (
 from geneticengine.algorithms.gp.operators.mutation import GenericMutationStep
 from geneticengine.algorithms.gp.operators.novelty import NoveltyStep
 from geneticengine.algorithms.gp.operators.selection import TournamentSelection
-from geneticengine.algorithms.gp.structure import GeneticStep
-from geneticengine.algorithms.gp.structure import PopulationInitializer
+from geneticengine.algorithms.gp.population import Population
+from geneticengine.algorithms.gp.structure import GeneticStep, PopulationInitializer
+from geneticengine.algorithms.heuristics import HeuristicSearch
+from geneticengine.evaluation.budget import SearchBudget
+from geneticengine.evaluation.tracker import (
+    ProgressTracker,
+)
 from geneticengine.problems import Problem
 from geneticengine.random.sources import RandomSource
-from geneticengine.representations.api import RepresentationWithCrossover, RepresentationWithMutation, Representation
-
+from geneticengine.representations.api import Representation, RepresentationWithCrossover, RepresentationWithMutation
+from geneticengine.solutions.individual import Individual
 
 logger = logging.getLogger(__name__)
 

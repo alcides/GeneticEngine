@@ -1,15 +1,16 @@
 from __future__ import annotations
+
 from collections.abc import Callable
 from typing import Iterator
+
 import numpy as np
 
-from geneticengine.solutions.individual import PhenotypicIndividual
 from geneticengine.algorithms.gp.structure import GeneticStep
-from geneticengine.problems import Fitness, MultiObjectiveProblem
-from geneticengine.problems import Problem
+from geneticengine.evaluation import Evaluator
+from geneticengine.problems import Fitness, MultiObjectiveProblem, Problem
 from geneticengine.random.sources import RandomSource
 from geneticengine.representations.api import Representation
-from geneticengine.evaluation import Evaluator
+from geneticengine.solutions.individual import PhenotypicIndividual
 
 
 class TournamentSelection(GeneticStep):
@@ -37,12 +38,12 @@ class TournamentSelection(GeneticStep):
         generation: int,
     ) -> Iterator[PhenotypicIndividual]:
         initial = list(population)
-        candidates : list[PhenotypicIndividual] = list(evaluator.evaluate(problem, initial))
+        candidates: list[PhenotypicIndividual] = list(evaluator.evaluate(problem, initial))
         if not candidates:
             yield from initial
 
         if problem.number_of_objectives() > 1:
-            goal = random.randint(0, problem.number_of_objectives()-1)
+            goal = random.randint(0, problem.number_of_objectives() - 1)
         else:
             goal = 0
 
@@ -235,15 +236,12 @@ class LexicaseSelection(GeneticStep):
                 c = cases.pop(0)
                 candidates_to_check = self._filter_case(problem, candidates_to_check, c)
 
-            winner = (
-                random.choice(candidates_to_check)
-                if len(candidates_to_check) > 1
-                else candidates_to_check[0]
-            )
+            winner = random.choice(candidates_to_check) if len(candidates_to_check) > 1 else candidates_to_check[0]
             assert isinstance(winner.get_fitness(problem).fitness_components, list)
             yield winner
             if winner in candidates:
                 candidates.remove(winner)
+
 
 class WeightedLexicaseSelection(LexicaseSelection):
     """
@@ -257,7 +255,7 @@ class WeightedLexicaseSelection(LexicaseSelection):
         super().__init__(epsilon)
         self.objective_weights = objective_weights
 
-    def _weighted_case_order(self, random:RandomSource, n_cases: int) -> list[int]:
+    def _weighted_case_order(self, random: RandomSource, n_cases: int) -> list[int]:
         all_cases = list(range(n_cases))
         weights = self.objective_weights if self.objective_weights else [1.0] * n_cases
 
@@ -274,9 +272,13 @@ class WeightedLexicaseSelection(LexicaseSelection):
         while remaining:
             remaining_weights = [clean[i] for i in remaining]
             if sum(remaining_weights) <= 0.0:
-                order.extend(random.shuffle(remaining.copy())) #prevent calling random.choice_weighted with all zero weights
+                order.extend(
+                    random.shuffle(remaining.copy())
+                )  # prevent calling random.choice_weighted with all zero weights
                 break
-            chosen = random.choice_weighted(remaining, weights=remaining_weights) #pick from remaining cases with weighted probabilities
+            chosen = random.choice_weighted(
+                remaining, weights=remaining_weights
+            )  # pick from remaining cases with weighted probabilities
             order.append(chosen)
             remaining.remove(chosen)
         return order
@@ -314,14 +316,11 @@ class WeightedLexicaseSelection(LexicaseSelection):
                 c = cases.pop(0)
                 candidates_to_check = self._filter_case(problem, candidates_to_check, c)
 
-            winner = (
-                random.choice(candidates_to_check)
-                if len(candidates_to_check) > 1
-                else candidates_to_check[0]
-            )
+            winner = random.choice(candidates_to_check) if len(candidates_to_check) > 1 else candidates_to_check[0]
             yield winner
             if winner in candidates:
                 candidates.remove(winner)
+
 
 class PriorityLexicaseSelection(LexicaseSelection):
     """
@@ -335,11 +334,11 @@ class PriorityLexicaseSelection(LexicaseSelection):
         super().__init__(epsilon)
         self.objective_priorities = objective_priorities
 
-    def _priority_case_order(self, random:RandomSource, n_cases: int) -> list[int]:
+    def _priority_case_order(self, random: RandomSource, n_cases: int) -> list[int]:
         all_cases = list(range(n_cases))
 
         if self.objective_priorities is None:
-            return random.shuffle(all_cases.copy()) #if no priorities given, just random order
+            return random.shuffle(all_cases.copy())  # if no priorities given, just random order
 
         if len(self.objective_priorities) != n_cases:
             raise ValueError("Length of objective_priorities must match number of objectives")
@@ -352,7 +351,7 @@ class PriorityLexicaseSelection(LexicaseSelection):
 
         order: list[int] = []
         for level in sorted(levels):
-            order.extend(random.shuffle(levels[level].copy())) #random order within same priority level
+            order.extend(random.shuffle(levels[level].copy()))  # random order within same priority level
 
         return order
 
@@ -389,14 +388,11 @@ class PriorityLexicaseSelection(LexicaseSelection):
                 c = cases.pop(0)
                 candidates_to_check = self._filter_case(problem, candidates_to_check, c)
 
-            winner = (
-                random.choice(candidates_to_check)
-                if len(candidates_to_check) > 1
-                else candidates_to_check[0]
-            )
+            winner = random.choice(candidates_to_check) if len(candidates_to_check) > 1 else candidates_to_check[0]
             yield winner
             if winner in candidates:
                 candidates.remove(winner)
+
 
 class InformedDownsamplingSelection(GeneticStep):
     """
@@ -424,14 +420,9 @@ class InformedDownsamplingSelection(GeneticStep):
         n_cases = problem.number_of_objectives()
         n_candidates = len(candidates)
 
-        fitness_matrix = np.array([
-            ind.get_fitness(problem).fitness_components
-            for ind in candidates
-        ])
+        fitness_matrix = np.array([ind.get_fitness(problem).fitness_components for ind in candidates])
 
-        case_variances = [
-            (i, np.var(fitness_matrix[:, i], ddof=1)) for i in range(n_cases)
-        ]
+        case_variances = [(i, np.var(fitness_matrix[:, i], ddof=1)) for i in range(n_cases)]
 
         sample_size = min(self.max_sample_size, max(1, int(self.percent * n_cases)))
         sample_size = min(sample_size, n_cases)
@@ -448,9 +439,7 @@ class InformedDownsamplingSelection(GeneticStep):
                 scores = fitness_matrix[pool_indices, c]
                 choose_best = np.min if problem.minimize[c] else np.max
                 best_score = choose_best(scores)
-                pool_indices = [
-                    i for i in pool_indices if fitness_matrix[i, c] == best_score
-                ]
+                pool_indices = [i for i in pool_indices if fitness_matrix[i, c] == best_score]
                 if len(pool_indices) <= 1:
                     break
 

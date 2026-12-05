@@ -2,18 +2,16 @@ from __future__ import annotations
 
 from abc import ABC
 from dataclasses import dataclass
-from geneticengine.random.sources import NativeRandomSource
-from geneticengine.representations.tree.initializations import MaxDepthDecider
-from geneticengine.solutions.individual import PhenotypicIndividual
-from geneticengine.solutions.individual import ConcreteIndividual
+
 from geneticengine.evaluation.parallel import ParallelEvaluator
 from geneticengine.evaluation.sequential import SequentialEvaluator
-from geneticengine.problems.helpers import is_better
-from geneticengine.problems import InvalidFitnessException
-
 from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.problems import SingleObjectiveProblem
+from geneticengine.problems import InvalidFitnessException, SingleObjectiveProblem
+from geneticengine.problems.helpers import is_better
+from geneticengine.random.sources import NativeRandomSource
+from geneticengine.representations.tree.initializations import MaxDepthDecider
 from geneticengine.representations.tree.treebased import TreeBasedRepresentation
+from geneticengine.solutions.individual import ConcreteIndividual, PhenotypicIndividual
 
 
 class Root(ABC):
@@ -26,7 +24,6 @@ class Leaf(Root):
 
 
 class TestFitnessHelpers:
-
     def test_is_better(self):
         g = extract_grammar([Leaf], Root)
         r = NativeRandomSource(0)
@@ -37,11 +34,11 @@ class TestFitnessHelpers:
         b = PhenotypicIndividual(genotype=Leaf(2), representation=representation)
 
         problem = SingleObjectiveProblem(fitness_function=lambda x: x.a, minimize=True)
-        [ None for _ in evaluator.evaluate(problem, [a, b])]
+        [None for _ in evaluator.evaluate(problem, [a, b])]
         assert is_better(problem, a, b)
 
         problem = SingleObjectiveProblem(fitness_function=lambda x: x.a, minimize=False)
-        [ None for _ in evaluator.evaluate(problem, [a, b])]
+        [None for _ in evaluator.evaluate(problem, [a, b])]
         assert not is_better(problem, a, b)
 
     def test_invalid_fitness(self):
@@ -53,14 +50,14 @@ class TestFitnessHelpers:
         a = PhenotypicIndividual(genotype=Leaf(2), representation=representation)
         b = PhenotypicIndividual(genotype=Leaf(1), representation=representation)
 
-        def custom_fit(l:Leaf):
+        def custom_fit(l: Leaf):
             if l.a == 1:
                 raise InvalidFitnessException()
             else:
                 return a
 
         problem = SingleObjectiveProblem(fitness_function=custom_fit, minimize=True)
-        evaluated = [ ind for ind in evaluator.evaluate(problem, [a, b])]
+        evaluated = [ind for ind in evaluator.evaluate(problem, [a, b])]
         assert evaluated == [a]
         assert evaluator.number_of_evaluations() == 2
 

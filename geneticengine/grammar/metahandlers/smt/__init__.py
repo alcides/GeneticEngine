@@ -2,12 +2,11 @@ from __future__ import annotations
 
 from typing import Any, get_args
 
-
 from geneticengine.grammar.grammar import Grammar
-from geneticengine.grammar.utils import is_metahandler
-from geneticengine.random.sources import RandomSource
 from geneticengine.grammar.metahandlers.base import MetaHandlerGenerator
 from geneticengine.grammar.metahandlers.smt.parser import p_expr
+from geneticengine.grammar.utils import is_metahandler
+from geneticengine.random.sources import RandomSource
 
 
 def simplify_type(t: type) -> type:

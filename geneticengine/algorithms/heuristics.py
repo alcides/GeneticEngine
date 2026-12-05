@@ -1,12 +1,10 @@
 from __future__ import annotations
 
 from geneticengine.algorithms.api import SynthesisAlgorithm
-
 from geneticengine.evaluation.budget import SearchBudget
 from geneticengine.evaluation.tracker import ProgressTracker
 from geneticengine.problems import Problem
-from geneticengine.random.sources import NativeRandomSource
-from geneticengine.random.sources import RandomSource
+from geneticengine.random.sources import NativeRandomSource, RandomSource
 from geneticengine.representations.api import Representation
 
 

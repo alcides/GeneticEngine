@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing import Any, Callable, Generator, TypeVar
 
 from geneticengine.grammar.grammar import Grammar
-from geneticengine.random.sources import RandomSource
 from geneticengine.grammar.metahandlers.base import MetaHandlerGenerator
+from geneticengine.random.sources import RandomSource
 
 min = TypeVar("min", covariant=True)
 max = TypeVar("max", covariant=True)

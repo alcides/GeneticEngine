@@ -1,28 +1,28 @@
 from __future__ import annotations
 
-from dataclasses import is_dataclass
 import inspect
 import warnings
-from abc import ABC
-from abc import ABCMeta
+from abc import ABC, ABCMeta
 from collections import defaultdict
-from typing import Any, Type, get_args
-from typing import Generic
-from typing import NamedTuple
+from dataclasses import is_dataclass
+from typing import Any, Generic, NamedTuple, Type, get_args
 
 from geneticengine.grammar.decorators import get_gengy
-from geneticengine.grammar.utils import is_metahandler
-from geneticengine.grammar.utils import all_init_arguments_typed, is_union
-from geneticengine.grammar.utils import get_arguments
-from geneticengine.grammar.utils import get_generic_parameter
-from geneticengine.grammar.utils import get_generic_parameters
-from geneticengine.grammar.utils import is_abstract
-from geneticengine.grammar.utils import is_annotated
-from geneticengine.grammar.utils import is_generic
-from geneticengine.grammar.utils import is_generic_list
-from geneticengine.grammar.utils import is_terminal
-from geneticengine.grammar.utils import strip_annotations
-from geneticengine.grammar.utils import strip_dependencies
+from geneticengine.grammar.utils import (
+    all_init_arguments_typed,
+    get_arguments,
+    get_generic_parameter,
+    get_generic_parameters,
+    is_abstract,
+    is_annotated,
+    is_generic,
+    is_generic_list,
+    is_metahandler,
+    is_terminal,
+    is_union,
+    strip_annotations,
+    strip_dependencies,
+)
 
 INF_VALUE = 1000000
 
@@ -205,7 +205,7 @@ class Grammar:
         def format(x):
             def add_weight(prod):
                 if "weight" in get_gengy(prod):
-                    return f'<{get_gengy(prod)["weight"]:.2f}>'
+                    return f"<{get_gengy(prod)['weight']:.2f}>"
                 return ""
 
             args = ", ".join(
@@ -444,7 +444,6 @@ class Grammar:
             return None
         else:
             visited.add(t)
-
 
         if is_abstract(t):
             if t in self.alternatives:

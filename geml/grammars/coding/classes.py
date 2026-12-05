@@ -3,10 +3,7 @@ from __future__ import annotations
 import abc
 from abc import ABC
 from dataclasses import dataclass
-from typing import Any
-from typing import Callable
-from typing import Generic
-from typing import TypeVar
+from typing import Any, Callable, Generic, TypeVar
 
 from geneticengine.grammar.decorators import abstract
 
@@ -25,12 +22,10 @@ t = TypeVar("t")
 @abstract
 class Expr(Generic[t]):
     @abc.abstractmethod
-    def evaluate(self, **kwargs) -> t:
-        ...
+    def evaluate(self, **kwargs) -> t: ...
 
     @abc.abstractmethod
-    def evaluate_lines(self, **kwargs) -> Callable[[Any], t]:
-        ...
+    def evaluate_lines(self, **kwargs) -> Callable[[Any], t]: ...
 
 
 @abstract

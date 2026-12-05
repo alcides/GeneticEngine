@@ -1,10 +1,7 @@
 from __future__ import annotations
 
-
-from geneticengine.representations.api import RepresentationWithMutation
-
-
 from geneticengine.algorithms.heuristics import HeuristicSearch
+from geneticengine.representations.api import RepresentationWithMutation
 from geneticengine.solutions.individual import Individual, PhenotypicIndividual
 
 

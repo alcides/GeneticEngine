@@ -7,15 +7,14 @@ from typing import Annotated, Union
 import numpy as np
 
 from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.random.sources import NativeRandomSource
-from geneticengine.representations.tree.initializations import MaxDepthDecider
-from geneticengine.representations.tree.treebased import random_node
 from geneticengine.grammar.metahandlers.floats import FloatRange
-from geneticengine.grammar.metahandlers.ints import IntervalRange
-from geneticengine.grammar.metahandlers.ints import IntRange
+from geneticengine.grammar.metahandlers.ints import IntervalRange, IntRange
 from geneticengine.grammar.metahandlers.lists import ListSizeBetween
 from geneticengine.grammar.metahandlers.strings import StringSizeBetween, WeightedStringHandler
 from geneticengine.grammar.metahandlers.vars import VarRange
+from geneticengine.random.sources import NativeRandomSource
+from geneticengine.representations.tree.initializations import MaxDepthDecider
+from geneticengine.representations.tree.treebased import random_node
 
 
 class Root(ABC):
@@ -91,6 +90,7 @@ class WeightedStringHandlerM(Root):
         ),
     ]
 
+
 @dataclass
 class Number:
     number: int
@@ -99,6 +99,7 @@ class Number:
 @dataclass
 class GenerateNumber(Root):
     x: Annotated[Number, VarRange([Number(0), Number(1), Number(2)])]
+
 
 class TestMetaHandler:
     def test_int(self):

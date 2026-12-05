@@ -1,15 +1,15 @@
-from abc import ABC, abstractmethod
 import logging
+from abc import ABC, abstractmethod
 from typing import Any, Generator, Iterable, TypeVar
 
-
 from geneticengine.evaluation.exceptions import IndividualFoundException
-from geneticengine.solutions.individual import Individual
 from geneticengine.problems import Fitness, Problem
+from geneticengine.solutions.individual import Individual
 
 logger = logging.getLogger(__name__)
 
 IndT = TypeVar("IndT", bound=Individual)
+
 
 class Evaluator(ABC):
     def __init__(self):

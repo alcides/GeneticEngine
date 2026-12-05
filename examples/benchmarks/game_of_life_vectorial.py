@@ -1,25 +1,21 @@
 from __future__ import annotations
+
 from abc import ABC
 from dataclasses import dataclass
-from typing import Annotated
-from typing import Any
-from typing import Callable
+from typing import Annotated, Any, Callable
 
 import numpy as np
 from sklearn.metrics import f1_score
 
 from examples.benchmarks.benchmark import Benchmark, example_run
 from examples.benchmarks.datasets import get_game_of_life
+from geml.grammars.coding.classes import Condition, Expr
 from geml.grammars.coding.conditions import Equals, GreaterThan, LessThan
+from geml.grammars.coding.logical_ops import And, Not, Or
 from geml.grammars.coding.numbers import Literal, Number
-from geneticengine.grammar.grammar import extract_grammar, Grammar
-from geneticengine.problems import Problem, SingleObjectiveProblem
-from geml.grammars.coding.classes import Condition
-from geml.grammars.coding.classes import Expr
-from geml.grammars.coding.logical_ops import And
-from geml.grammars.coding.logical_ops import Not
-from geml.grammars.coding.logical_ops import Or
+from geneticengine.grammar.grammar import Grammar, extract_grammar
 from geneticengine.grammar.metahandlers.ints import IntRange
+from geneticengine.problems import Problem, SingleObjectiveProblem
 
 # [Include all the necessary imports and class definitions here]
 

@@ -10,20 +10,10 @@ from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import train_test_split
 from sklearn.utils._param_validation import InvalidParameterError
 
+from geml.grammars.basic_math import Exp, SafeDiv, SafeLog, SafeSqrt, Sin, Tanh
+from geml.grammars.sgp import Minus, Mul, Number, Plus, Var
 from geml.simplegp import SimpleGP
-from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.grammar.grammar import Grammar
-from geml.grammars.basic_math import Exp
-from geml.grammars.basic_math import SafeDiv
-from geml.grammars.basic_math import SafeLog
-from geml.grammars.basic_math import SafeSqrt
-from geml.grammars.basic_math import Sin
-from geml.grammars.basic_math import Tanh
-from geml.grammars.sgp import Minus
-from geml.grammars.sgp import Mul
-from geml.grammars.sgp import Number
-from geml.grammars.sgp import Plus
-from geml.grammars.sgp import Var
+from geneticengine.grammar.grammar import Grammar, extract_grammar
 from geneticengine.grammar.metahandlers.ints import IntRange
 from geneticengine.grammar.metahandlers.lists import ListSizeBetween
 from geneticengine.grammar.metahandlers.vars import VarRange

@@ -1,22 +1,21 @@
 from __future__ import annotations
 
-from lark import Lark
-from lark import Transformer
+from lark import Lark, Transformer
 
 from geneticengine.grammar.metahandlers.smt.lang import (
     dAllPairs,
     dAnd,
+    dEQ,
+    dGE,
     dGt,
+    dLE,
     dLt,
     dMod,
+    dNEQ,
     dNot,
     dOr,
     dPlus,
     dVar,
-    dEQ,
-    dGE,
-    dNEQ,
-    dLE,
 )
 
 dsl_grammar = """

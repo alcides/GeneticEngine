@@ -1,14 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Annotated
-from typing import Any
-from typing import Callable
+from typing import Annotated, Any, Callable
 
+from geml.grammars.coding.classes import Expr, Number, Statement
 from geneticengine.exceptions import GeneticEngineError
-from geml.grammars.coding.classes import Expr
-from geml.grammars.coding.classes import Number
-from geml.grammars.coding.classes import Statement
 from geneticengine.grammar.metahandlers.ints import IntRange
 from geneticengine.grammar.metahandlers.vars import VarRange
 
@@ -72,9 +68,12 @@ class Plus(Number):
         return self.left.evaluate(**kwargs) + self.right.evaluate(**kwargs)
 
     def evaluate_lines(self, **kwargs) -> Callable[[Any], float]:
-        return lambda line: self.left.evaluate_lines(**kwargs)(line) + self.right.evaluate_lines(
-            **kwargs,
-        )(line)
+        return lambda line: (
+            self.left.evaluate_lines(**kwargs)(line)
+            + self.right.evaluate_lines(
+                **kwargs,
+            )(line)
+        )
 
     def __str__(self) -> str:
         return f"({self.left} + {self.right})"
@@ -89,9 +88,12 @@ class Mul(Number):
         return self.left.evaluate(**kwargs) * self.right.evaluate(**kwargs)
 
     def evaluate_lines(self, **kwargs) -> Callable[[Any], float]:
-        return lambda line: self.left.evaluate_lines(**kwargs)(line) * self.right.evaluate_lines(
-            **kwargs,
-        )(line)
+        return lambda line: (
+            self.left.evaluate_lines(**kwargs)(line)
+            * self.right.evaluate_lines(
+                **kwargs,
+            )(line)
+        )
 
     def __str__(self) -> str:
         return f"({self.left} * {self.right})"

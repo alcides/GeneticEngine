@@ -6,7 +6,6 @@ from typing import Any, Callable, TypeVar
 from geneticengine.grammar.grammar import Grammar
 from geneticengine.random.sources import RandomSource
 
-
 T = TypeVar("T")
 
 

@@ -3,14 +3,13 @@ from typing import Annotated
 
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.evaluation.budget import EvaluationBudget
-
 from geneticengine.grammar.grammar import extract_grammar
 from geneticengine.grammar.metahandlers.dependent import Dependent
+from geneticengine.grammar.metahandlers.ints import IntRange
 from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.tree.initializations import MaxDepthDecider
 from geneticengine.representations.tree.treebased import TreeBasedRepresentation
-from geneticengine.grammar.metahandlers.ints import IntRange
 
 
 @dataclass

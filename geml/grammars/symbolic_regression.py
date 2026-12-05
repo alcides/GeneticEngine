@@ -1,7 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Annotated
-from typing import cast
+from typing import Annotated, cast
 
 from geneticengine.grammar.decorators import weight
 from geneticengine.grammar.metahandlers.vars import VarRange, VarRangeWithProbabilities

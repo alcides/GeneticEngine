@@ -61,8 +61,10 @@ from geneticengine.problems import SingleObjectiveProblem
 
 # Assume G and P_target are created as above
 
+
 def fitness_function(p):
     return levenshtein(str(p), str(P_target))
+
 
 problem = SingleObjectiveProblem(
     fitness_function=fitness_function,

@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import abc
 from typing import Iterator
-from geneticengine.representations.api import Representation
 
+from geneticengine.evaluation import Evaluator
 from geneticengine.problems import Problem
 from geneticengine.random.sources import RandomSource
-from geneticengine.evaluation import Evaluator
+from geneticengine.representations.api import Representation
 from geneticengine.solutions.individual import PhenotypicIndividual
 
 

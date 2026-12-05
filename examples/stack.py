@@ -7,9 +7,9 @@ from typing import Annotated
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.evaluation.budget import TimeBudget
 from geneticengine.grammar.grammar import extract_grammar
+from geneticengine.grammar.metahandlers.ints import IntRange
 from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource
-from geneticengine.grammar.metahandlers.ints import IntRange
 from geneticengine.representations.stackgggp import StackBasedGGGPRepresentation
 
 

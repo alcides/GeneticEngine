@@ -3,11 +3,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Annotated
 
-from geneticengine.problems import SingleObjectiveProblem
-
-
 from geneticengine.grammar.decorators import abstract
 from geneticengine.grammar.grammar import extract_grammar
+from geneticengine.grammar.metahandlers.floats import FloatRange
+from geneticengine.grammar.metahandlers.ints import IntervalRange, IntRange
+from geneticengine.grammar.metahandlers.lists import ListSizeBetween
+from geneticengine.grammar.metahandlers.vars import VarRange
+from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.tree.initializations import (
     FullDecider,
@@ -22,11 +24,6 @@ from geneticengine.representations.tree.operators import (
     RampedHalfAndHalfInitializer,
 )
 from geneticengine.representations.tree.treebased import TreeBasedRepresentation
-from geneticengine.grammar.metahandlers.floats import FloatRange
-from geneticengine.grammar.metahandlers.ints import IntervalRange
-from geneticengine.grammar.metahandlers.ints import IntRange
-from geneticengine.grammar.metahandlers.lists import ListSizeBetween
-from geneticengine.grammar.metahandlers.vars import VarRange
 
 
 @abstract
@@ -126,9 +123,9 @@ class TestInitializers:
         population = list(f.initialize(p, repr, rs, target_size))
         assert len(population) == target_size
         depths = [ind.get_phenotype().gengy_distance_to_term for ind in population]
-        assert all(
-            depth <= target_depth for depth in depths
-        ), f"RampedHalfAndHalfInitializer(max_depth={target_depth}) produced trees with depths {depths}"
+        assert all(depth <= target_depth for depth in depths), (
+            f"RampedHalfAndHalfInitializer(max_depth={target_depth}) produced trees with depths {depths}"
+        )
 
     def test_ramped_half_and_half_ramps_depths(self):
         """The first half of the population is generated at the maximum depth,

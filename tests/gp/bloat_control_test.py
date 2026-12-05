@@ -37,7 +37,13 @@ def test_dynamic_bloat_limit_is_optional_and_applied():
         individual.set_fitness(problem, problem.evaluate(individual.get_phenotype()))
     selected = list(
         BloatControlledTournamentSelection(1, max_nodes=lambda generation: 1).iterate(
-            problem, _Evaluator(individuals), representation, random, individuals, 2, 0,
+            problem,
+            _Evaluator(individuals),
+            representation,
+            random,
+            individuals,
+            2,
+            0,
         ),
     )
     assert all(ind.get_phenotype().gengy_nodes <= 1 for ind in selected)

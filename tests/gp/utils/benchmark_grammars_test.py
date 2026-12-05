@@ -6,8 +6,7 @@ import numpy as np
 
 from geneticengine.grammar.grammar import extract_grammar
 from geneticengine.grammar.metahandlers.floats import FloatRange
-from geneticengine.grammar.metahandlers.ints import IntervalRange
-from geneticengine.grammar.metahandlers.ints import IntRange
+from geneticengine.grammar.metahandlers.ints import IntervalRange, IntRange
 from geneticengine.grammar.metahandlers.lists import ListSizeBetween
 from geneticengine.grammar.metahandlers.strings import WeightedStringHandler
 from geneticengine.grammar.metahandlers.vars import VarRange

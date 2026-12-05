@@ -1,5 +1,6 @@
 from functools import reduce
 from typing import Iterator, Optional, TypeVar
+
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.algorithms.gp.operators.combinators import IdentityStep, ParallelStep, SequenceStep
 from geneticengine.algorithms.gp.operators.crossover import GenericCrossoverStep
@@ -59,7 +60,6 @@ class ParameterlessPopulationInitializer(PopulationInitializer):
 
 
 class RandomizeParallelStep(ParallelStep):
-
     def post_iterate(
         self,
         problem: Problem,
@@ -74,6 +74,8 @@ class RandomizeParallelStep(ParallelStep):
 
 
 T = TypeVar("T", bound=Individual)
+
+
 def best_of_population(population: Iterator[T], problem: Problem) -> Individual:
     return reduce(
         lambda x, s: x if problem.is_better(x.get_fitness(problem), s.get_fitness(problem)) else s,
@@ -82,7 +84,6 @@ def best_of_population(population: Iterator[T], problem: Problem) -> Individual:
 
 
 class RegenerateWeightsStep(IdentityStep):
-
     def __init__(
         self,
         mut: GenericMutationStep,
@@ -112,7 +113,6 @@ class RegenerateWeightsStep(IdentityStep):
 
 
 class GenericAdaptiveCrossoverStep(GenericCrossoverStep):
-
     last_fitness: Fitness
 
     def __init__(self, probability: float = 1):

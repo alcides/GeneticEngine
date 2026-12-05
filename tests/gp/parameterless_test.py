@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from abc import ABC
 from dataclasses import dataclass
+
 from geneticengine.algorithms.gp.adaptive import AdaptiveGeneticProgramming
 from geneticengine.algorithms.gp.parameterless import AlwaysRandomGeneticProgramming, InitiallyRandomGeneticProgramming
 from geneticengine.evaluation.budget import TimeBudget
-
 from geneticengine.grammar.grammar import extract_grammar
 from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource

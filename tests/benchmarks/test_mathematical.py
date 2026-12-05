@@ -1,15 +1,15 @@
 from fractions import Fraction
 
-from examples.benchmarks.mathematical import FixedEgyptianFractionBenchmark
-from examples.benchmarks.mathematical import IncrementedReciprocalBenchmark
-from examples.benchmarks.mathematical import RationalEgyptianFractionBenchmark
-from examples.benchmarks.mathematical import ReptendFractionBenchmark
-from examples.benchmarks.pell import PellsEquationBenchmark
-from examples.benchmarks.pell import PellPair
-from examples.benchmarks.pell import pell_fitness
-from examples.benchmarks.mathematical import fixed_egyptian_fraction
-from examples.benchmarks.mathematical import incremented_reciprocal
-from examples.benchmarks.mathematical import reptend_fraction
+from examples.benchmarks.mathematical import (
+    FixedEgyptianFractionBenchmark,
+    IncrementedReciprocalBenchmark,
+    RationalEgyptianFractionBenchmark,
+    ReptendFractionBenchmark,
+    fixed_egyptian_fraction,
+    incremented_reciprocal,
+    reptend_fraction,
+)
+from examples.benchmarks.pell import PellPair, PellsEquationBenchmark, pell_fitness
 
 
 def test_fixed_egyptian_fraction_is_valid():

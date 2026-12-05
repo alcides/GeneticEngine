@@ -1,12 +1,9 @@
 from __future__ import annotations
 
-
 from examples.benchmarks.benchmark import Benchmark, example_run
 from geml.grammars.letter import Char, Consonant, LetterString, String, Vowel
-from geneticengine.grammar.grammar import extract_grammar
-from geneticengine.grammar.grammar import Grammar
-from geneticengine.problems import Problem
-from geneticengine.problems import SingleObjectiveProblem
+from geneticengine.grammar.grammar import Grammar, extract_grammar
+from geneticengine.problems import Problem, SingleObjectiveProblem
 
 
 class StringMatchBenchmark(Benchmark):

@@ -1,46 +1,24 @@
-# This workflow will install Python dependencies, run tests and lint with a single version of Python
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-python-with-github-actions
-
 name: Run Examples
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  examples:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.13"]
-
-
     steps:
       - uses: actions/checkout@v4
-      - name: Install the latest version of uv and set the python version
-        uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@v6
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: "3.13"
           enable-cache: true
-          cache-dependency-glob: |
-            **/requirements*.txt
-            **/pyproject.toml
-      - name: Create venv
-        run: |
-          uv venv
-      - name: Install dependencies
-        run: |
-          if [ -f requirements.txt ]; then uv pip install -r requirements.txt; fi
-          if [ -f requirements-dev.txt ]; then uv pip install -r requirements-dev.txt; fi
-      - name: Lint with mypy
-        run: |
-          uv run mypy --no-strict-optional --ignore-missing-imports --explicit-package-bases geneticengine
-      - name: Check install
-        run: |
-          uv pip install  -e .
-      - name: Run Examples Bash
-        run: |
-          source .venv/bin/activate
-          bash run_examples.sh
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev
+      - name: Run examples
+        run: bash run_examples.sh

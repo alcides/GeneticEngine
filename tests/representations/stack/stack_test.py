@@ -4,11 +4,10 @@ from abc import ABC
 from dataclasses import dataclass
 from typing import Annotated
 
-
 from geneticengine.grammar.grammar import extract_grammar
+from geneticengine.grammar.metahandlers.lists import ListSizeBetween
 from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.stackgggp import StackBasedGGGPRepresentation
-from geneticengine.grammar.metahandlers.lists import ListSizeBetween
 
 
 class Root(ABC):

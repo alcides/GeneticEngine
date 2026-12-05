@@ -2,13 +2,13 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Annotated
 
+from scipy.stats import entropy
+
 from geneticengine.algorithms.gp.cooperativegp import CooperativeGP
 from geneticengine.evaluation.budget import EvaluationBudget
 from geneticengine.grammar.grammar import extract_grammar
 from geneticengine.grammar.metahandlers.lists import ListSizeBetween
 from geneticengine.grammar.metahandlers.strings import StringSizeBetween
-
-from scipy.stats import entropy
 
 
 def blackbox_classifier(s: str) -> float:

@@ -1,9 +1,10 @@
 from typing import Iterator
+
 from geneticengine.algorithms.gp.structure import GeneticStep
+from geneticengine.evaluation import Evaluator
 from geneticengine.problems import Problem
 from geneticengine.random.sources import RandomSource
 from geneticengine.representations.api import Representation
-from geneticengine.evaluation import Evaluator
 from geneticengine.solutions.individual import PhenotypicIndividual
 
 

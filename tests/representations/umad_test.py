@@ -4,11 +4,11 @@ from abc import ABC
 from dataclasses import dataclass
 
 from geneticengine.grammar.grammar import extract_grammar
+from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.grammatical_evolution.ge import GrammaticalEvolutionRepresentation
-from geneticengine.representations.linear_mutation import PointMutation, UMAD, size_neutral_deletion_rate
+from geneticengine.representations.linear_mutation import UMAD, PointMutation, size_neutral_deletion_rate
 from geneticengine.representations.stackgggp import StackBasedGGGPRepresentation
 from geneticengine.representations.tree.initializations import MaxDepthDecider
-from geneticengine.random.sources import NativeRandomSource
 
 
 def test_size_neutral_deletion_rate():

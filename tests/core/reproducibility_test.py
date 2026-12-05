@@ -2,6 +2,7 @@ import copy
 from dataclasses import dataclass
 
 import pytest
+
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.evaluation.budget import EvaluationBudget
 from geneticengine.grammar.grammar import extract_grammar

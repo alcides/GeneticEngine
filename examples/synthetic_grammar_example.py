@@ -7,11 +7,11 @@ from polyleven import levenshtein
 from geneticengine.algorithms.gp.gp import GeneticProgramming
 from geneticengine.evaluation.budget import EvaluationBudget
 from geneticengine.grammar.grammar import Grammar, extract_grammar
+from geneticengine.grammar.synthetic_grammar import create_arbitrary_grammar
 from geneticengine.problems import SingleObjectiveProblem
 from geneticengine.random.sources import NativeRandomSource
 from geneticengine.representations.tree.initializations import MaxDepthDecider
 from geneticengine.representations.tree.treebased import TreeBasedRepresentation
-from geneticengine.grammar.synthetic_grammar import create_arbitrary_grammar
 
 
 def create_target_individual(grammar_seed: int, g: Grammar):
