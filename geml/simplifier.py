@@ -92,8 +92,25 @@ _EGGLOG_FUNC_PATTERNS = (
 )
 
 
+def _contains_protected_division(expr: Expression) -> bool:
+    pending = [expr]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, SafeDiv):
+            return True
+        if isinstance(node, (Plus, Minus, Mult, Pow)):
+            pending.extend((node.l, node.r))
+        elif isinstance(node, (Sin, Cos, Log)):
+            pending.append(node.e)
+    return False
+
+
 def simplify(expr: Expression) -> Expression:
     """Simplify a symbolic-regression Expression using egglog and sympy."""
+    # Both conversion paths treat division as ordinary division. Preserve the
+    # whole expression when it contains SafeDiv, whose value at zero is defined.
+    if _contains_protected_division(expr):
+        return expr
     try:
         egglog_expr = _to_egglog(expr)
         egraph = EGraph()
