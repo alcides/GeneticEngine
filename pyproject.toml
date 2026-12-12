@@ -90,7 +90,7 @@ error-on-warning = true
 [dependency-groups]
 dev = [
     "pytest==9.2.0",
-    "pytest-benchmark==5.3.0",
+    "pytest-benchmark==5.3.1",
     "pytest-cov>=6.2.1",
     "ruff>=0.17.6",
     "ty>=1.1.0",
